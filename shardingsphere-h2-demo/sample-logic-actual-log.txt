@@ -1,0 +1,17 @@
+# 来源：shardingsphere-h2-demo 真实运行日志（org.apache.shardingsphere:shardingsphere-jdbc 5.5.2 + H2 2.2.224 纯内存，JDK 17.0.19）
+# 采样日期：2026-11-22；命令：java -Xmx384m -cp "target/classes;<runtime-classpath>" cn.song.shardingfixture.ShardingH2Demo --once，stdout 原样节选（未删改、无 stderr 输出，退出码 0）
+MEMORY_ONLY shard0=jdbc:h2:mem:ui_shard_0;DB_CLOSE_DELAY=-1;DATABASE_TO_UPPER=false;MODE=MySQL
+MEMORY_ONLY shard1=jdbc:h2:mem:ui_shard_1;DB_CLOSE_DELAY=-1;DATABASE_TO_UPPER=false;MODE=MySQL
+MEMORY_ONLY metadata=jdbc:h2:mem:ui_ss_metadata;DB_CLOSE_DELAY=-1;DATABASE_TO_UPPER=false;MODE=MySQL
+20:25:17.137 INFO  [main] ShardingSphere-SQL - Logic SQL: SELECT order_id, reference_code FROM ui_order WHERE order_id = ? AND reference_code = ?
+20:25:17.144 INFO  [main] ShardingSphere-SQL - Actual SQL: ds_0 ::: SELECT order_id, reference_code FROM ui_order_0 WHERE order_id = ? AND reference_code = ? ::: [100, BOOK,100]
+PASS route 100 rows=[100:BOOK,100]
+20:25:17.185 INFO  [main] ShardingSphere-SQL - Logic SQL: SELECT order_id, reference_code FROM ui_order WHERE order_id = ? AND reference_code = ?
+20:25:17.185 INFO  [main] ShardingSphere-SQL - Actual SQL: ds_1 ::: SELECT order_id, reference_code FROM ui_order_1 WHERE order_id = ? AND reference_code = ? ::: [101, BOOK,101]
+PASS route 101 rows=[101:BOOK,101]
+20:25:17.201 INFO  [main] ShardingSphere-SQL - Logic SQL: SELECT order_id, reference_code FROM ui_order WHERE state_code = ? ORDER BY order_id
+20:25:17.201 INFO  [main] ShardingSphere-SQL - Actual SQL: ds_0 ::: SELECT order_id, reference_code FROM ui_order_0 WHERE state_code = ? ORDER BY order_id ::: [1]
+20:25:17.201 INFO  [main] ShardingSphere-SQL - Actual SQL: ds_1 ::: SELECT order_id, reference_code FROM ui_order_1 WHERE state_code = ? ORDER BY order_id ::: [1]
+PASS cross-shard rows=[100:BOOK,100, 101:BOOK,101]
+PASS all: routed 100/101 plus cross-shard 2 rows; comma parameters preserved
+CLOSED: in-memory fixture completed

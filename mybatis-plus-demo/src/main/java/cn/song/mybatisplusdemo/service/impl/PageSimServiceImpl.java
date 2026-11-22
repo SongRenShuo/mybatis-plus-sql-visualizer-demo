@@ -40,6 +40,12 @@ public class PageSimServiceImpl implements PageSimService {
     }
 
     @Override
+    public IPage<User> xmlLimitNonFirstPage(int current, int size, Integer status) {
+        // IPage 形参放末位——「@Param 在前、IPage 在后」参数位变体（计划7 M1a 补造）
+        return userMapper.selectUserPageNonFirstIPage(status, 0L, size, new Page<>(current, size));
+    }
+
+    @Override
     public IPage<User> noCountPage() {
         LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<User>()
                 .eq(User::getDeleted, 0)

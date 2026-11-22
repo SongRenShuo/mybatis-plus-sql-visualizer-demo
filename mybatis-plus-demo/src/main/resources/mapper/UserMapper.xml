@@ -230,6 +230,22 @@
         limit #{offset}, #{pageSize}
     </select>
 
+    <!-- XML 手写 LIMIT 分页参数位变体（R12 语料，计划7 M1a 补造）：@Param 参数在前、IPage 形参在末位——
+         预览应识别非首位 IPage，手写 LIMIT 不重复追加，只并列 COUNT（与 selectUserPageLimitXml 对照） -->
+    <select id="selectUserPageNonFirstIPage" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from user
+        <where>
+            deleted = 0
+            <if test="status != null">
+                and status = #{status}
+            </if>
+        </where>
+        order by id desc
+        limit #{offset}, #{pageSize}
+    </select>
+
     <!-- XML 时间范围查询（R3 日期族参数语料）：Date/Timestamp/sql.Date 混型参数 -->
     <select id="selectByTimeRangeXml" resultMap="BaseResultMap">
         select

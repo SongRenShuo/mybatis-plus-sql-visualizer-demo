@@ -52,6 +52,14 @@ public class PageSimController {
         return pageSimService.xmlLimitPage(current, size, status);
     }
 
+    /** XML 手写 LIMIT + IPage 非首位（@Param 在前）：参数位变体，预期产物与 xmlLimitPage 一致 */
+    @GetMapping("/xmlLimitNonFirstPage")
+    public IPage<User> xmlLimitNonFirstPage(@RequestParam(defaultValue = "1") int current,
+                                            @RequestParam(defaultValue = "10") int size,
+                                            @RequestParam(required = false) Integer status) {
+        return pageSimService.xmlLimitNonFirstPage(current, size, status);
+    }
+
     /** Page 三参构造 searchCount=false：无 COUNT 产物 */
     @GetMapping("/noCountPage")
     public IPage<User> noCountPage() {

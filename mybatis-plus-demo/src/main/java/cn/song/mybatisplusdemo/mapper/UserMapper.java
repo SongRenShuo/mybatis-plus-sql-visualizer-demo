@@ -200,6 +200,17 @@ public interface UserMapper extends BaseMapper<User> {
             @Param("pageSize") int pageSize);
 
     /**
+     * R12 分页模拟参数位变体：IPage 非首位（计划7 M1a 补造）——
+     * @Param 注解参数在前、IPage 形参在末位，语句尾部手写 LIMIT；
+     * 与 selectUserPageLimitXml 对照：预览应同样识别非首位 IPage，只产 COUNT 不重复追加 LIMIT
+     */
+    com.baomidou.mybatisplus.core.metadata.IPage<User> selectUserPageNonFirstIPage(
+            @Param("status") Integer status,
+            @Param("offset") long offset,
+            @Param("pageSize") int pageSize,
+            com.baomidou.mybatisplus.core.metadata.IPage<User> page);
+
+    /**
      * XML 时间范围查询（R3 日期族参数 ANSI 字面量还原语料）：
      * java.util.Date / Timestamp / java.sql.Date 混型参数，MyBatis 日志带类型标注
      */

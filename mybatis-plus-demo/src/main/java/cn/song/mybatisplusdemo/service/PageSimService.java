@@ -30,6 +30,9 @@ public interface PageSimService {
     /** XML 手写 LIMIT + IPage 首位：预期只产 COUNT，不重复追加 LIMIT */
     IPage<User> xmlLimitPage(int current, int size, Integer status);
 
+    /** XML 手写 LIMIT + IPage 非首位（@Param 在前，计划7 M1a 补造变体）：预期与 xmlLimitPage 同产物 */
+    IPage<User> xmlLimitNonFirstPage(int current, int size, Integer status);
+
     /** searchCount=false 三参构造：预期只有 LIMIT、无 COUNT */
     IPage<User> noCountPage();
 

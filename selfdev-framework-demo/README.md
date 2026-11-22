@@ -237,6 +237,13 @@ bash verify-endpoints.sh
 
 `verify-endpoints.sh` 逐条打全部端点并打印 HTTP 状态与响应体片段，用于回归。
 
+实测读数：**2026-11-22 真机 MySQL 全量冒烟 PASS=35 FAIL=0（E 组 7 端点首次真机执行）**。
+环境＝本机 MySQL 3306（`selfdev_demo` 由驱动自建，schema.sql 每次启动重建）、
+JDK 1.8.0_181 跑 `java -jar target/selfdev-framework-demo-1.0.0.jar`（Boot 2.6.3 fat jar，
+`Started SelfDevFrameworkDemoApplication in 3.272 seconds`，应用日志 0 ERROR）。
+35 项全部 200；E 组响应体抽验为合法 UTF-8 JSON（E28 `project_name=供应链协同平台`，
+脚本输出在 GBK 终端的乱码仅为显示码页问题，非服务端缺陷）。闭合计划6 §7.1「E 组冒烟未执行」账。
+
 > **走查 E 组 JAR 档位（29/30/31）前必读**：IDEA 的 Maven workspace 解析会把 `selfdev-shared-lib`
 > 还原成兄弟模块的 `target/classes`（目录形态），此时 29 与 28 同形、跳得对。
 > 要看到 JAR 档位：`mvnd install` 后在 Maven 面板对该模块 **Unload Projects**，

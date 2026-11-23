@@ -21,6 +21,15 @@ public interface UserService extends IService<User> {
     List<User> listByLambdaQuery(User query);
 
     /**
+     * LambdaQueryWrapper.setEntity 全列等值条件查询
+     *
+     * <p>复现 D255：setEntity 展开的每一列应各自独立填值（预览左栏 15 个输入框改一个只影响对应条件），
+     * 点「清除」后左栏立即全空、右栏回到 {@code ?}。修复前所有条件共用匿名 {@code ?} 键，
+     * 改任意一个框会把整段 WHERE 填成同一个值。</p>
+     */
+    List<User> listBySetEntity(User query);
+
+    /**
      * LambdaQueryWrapper 嵌套 and/or 条件查询
      */
     List<User> listByNestedCondition(String username, Integer minAge, Integer maxAge);

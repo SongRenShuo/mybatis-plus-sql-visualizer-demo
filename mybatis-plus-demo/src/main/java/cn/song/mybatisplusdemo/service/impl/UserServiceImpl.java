@@ -42,6 +42,22 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     }
 
     /**
+     * LambdaQueryWrapper.setEntity 全列等值条件查询
+     *
+     * <p>复现 D255：15 个条件行应各自绑定独立参数键（{@code query.id}、{@code query.password}…），
+     * 改一个输入框只影响对应条件；清除后左栏立即全空。实体全列在静态近似下展开，
+     * 运行时仅非 null 字段生效。</p>
+     */
+    @Override
+    public List<User> listBySetEntity(User query) {
+        LambdaQueryWrapper<User> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.setEntity(query);
+
+        queryWrapper.orderByDesc(User::getId);
+        return this.list(queryWrapper);
+    }
+
+    /**
      * LambdaQueryWrapper 嵌套 and/or：and(w -> w.xxx.or().xxx)
      */
     @Override

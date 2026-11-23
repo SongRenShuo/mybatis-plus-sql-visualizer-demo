@@ -39,6 +39,16 @@ public class UserController {
     }
 
     /**
+     * LambdaQueryWrapper.setEntity 全列等值条件查询（复现 D255）
+     *
+     * <p>预览左栏逐列填值：改一个框只影响对应条件，清除后左栏立即全空。</p>
+     */
+    @GetMapping("/setEntity")
+    public List<User> setEntity(User query) {
+        return userService.listBySetEntity(query);
+    }
+
+    /**
      * 嵌套 and/or 条件查询
      */
     @GetMapping("/nested")

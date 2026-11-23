@@ -16,7 +16,7 @@ import java.util.List;
  *
  * <p>三组用例，用于区分缺口层级：</p>
  * <ol>
- *   <li>{@link #queryDeviceList(Integer)}：自研 wrapper 子类 {@link JoinLambdaQuery}
+ *   <li>{@link #queryDeviceList(Integer)}：自研 wrapper 子类 {@link CustomJoinWrapper}
  *       + 自研 Service 封装（现场原样结构）。</li>
  *   <li>{@link #queryDeviceListWithJoin(Integer)}：同上，但 wrapper 链带
  *       {@code leftJoin + select}，验证联表渲染是否被识别。</li>
@@ -42,7 +42,7 @@ public class DeviceJoinQueryService {
         List<String> deviceNames = new ArrayList<>();
         deviceNames.add("gateway-01");
         deviceNames.add("sensor-02");
-        JoinLambdaQuery<DeviceInfoEntity> wrapper = new JoinLambdaQuery<>();
+        CustomJoinWrapper<DeviceInfoEntity> wrapper = new CustomJoinWrapper<>();
         wrapper.eq(DeviceInfoEntity::getShareSchemeId, schemeId);
         wrapper.in(DeviceInfoEntity::getDeviceName, deviceNames);
         wrapper.ne(DeviceInfoEntity::getStationId, 0);
@@ -57,7 +57,7 @@ public class DeviceJoinQueryService {
      * 联表形态：自研 wrapper 子类 + leftJoin/select，验证 join 段能否进入预览。
      */
     public List<DeviceStationDTO> queryDeviceListWithJoin(Integer schemeId) {
-        JoinLambdaQuery<DeviceInfoEntity> wrapper = new JoinLambdaQuery<>();
+        CustomJoinWrapper<DeviceInfoEntity> wrapper = new CustomJoinWrapper<>();
         wrapper.selectAll(DeviceInfoEntity.class)
                 .select(StationInfoEntity::getStationName)
                 .leftJoin(StationInfoEntity.class,

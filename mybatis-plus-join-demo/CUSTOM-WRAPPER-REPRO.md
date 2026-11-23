@@ -7,14 +7,14 @@
 ## 要复刻的结构（不是具体代码）
 
 1. **四层自研 wrapper 类名，最底层才接 MPJ**：
-   `JoinLambdaQuery → AbstractLambdaJoinBaseWrapper → AbstractJoinBaseWrapper → BaseWrapper → MPJLambdaWrapper`
+   `CustomJoinWrapper → AbstractLambdaJoinBaseWrapper → AbstractJoinBaseWrapper → BaseWrapper → MPJLambdaWrapper`
    —— 简单类名白名单一跳都命中不了。
 2. **自研 wrapper 公共基接口**：`JoinBase<T> extends MPJBaseJoin<T>`，Service 方法都以它为形参类型。
 3. **Service 封装层**：`FrameworkService<T> extends IService<T>` 声明 `selectJoin*` 全族；
    `FrameworkServiceImpl extends ServiceImpl` 统一 `getBaseMapper().selectJoinList(...)` 转发。
 4. **Repository 注入形态**：业务层注入 `DeviceJoinRepository extends FrameworkService<DeviceInfoEntity>`，
    调用 `repository.selectJoinList(DeviceStationDTO.class, wrapper)`。
-5. **分步调用写法**：`wrapper = new JoinLambdaQuery<>(); wrapper.eq(...); wrapper.in(...); wrapper.ne(...);`
+5. **分步调用写法**：`wrapper = new CustomJoinWrapper<>(); wrapper.eq(...); wrapper.in(...); wrapper.ne(...);`
    （链在后续语句，不在初始化表达式里）。
 
 ## 文件
@@ -25,7 +25,7 @@
 | `customwrapper/BaseWrapper.java` | 自研最底层抽象基类（`extends MPJLambdaWrapper`） |
 | `customwrapper/AbstractJoinBaseWrapper.java` | 自研 join 抽象基类 |
 | `customwrapper/AbstractLambdaJoinBaseWrapper.java` | 自研 lambda 中间基类 |
-| `customwrapper/JoinLambdaQuery.java` | 自研 wrapper 子类（第一层） |
+| `customwrapper/CustomJoinWrapper.java` | 自研 wrapper 子类（第一层） |
 | `customwrapper/FrameworkService.java` | 自研 Service 基接口（`extends IService`，包 `selectJoin*`） |
 | `customwrapper/FrameworkServiceImpl.java` | 自研 Service 实现（`extends ServiceImpl`，转发 `getBaseMapper()`） |
 | `customwrapper/DeviceJoinRepository.java` / `...Impl.java` | 业务层注入的 Repository 形态 |
@@ -48,5 +48,5 @@
 修复后预期：
 
 - 三个方法都能预览；方法 2 的 SQL 含 `LEFT JOIN station_info`
-- `JoinLambdaQuery<DeviceInfoEntity> wrapper = new JoinLambdaQuery<>();` 声明行也有 gutter 图标
+- `CustomJoinWrapper<DeviceInfoEntity> wrapper = new CustomJoinWrapper<>();` 声明行也有 gutter 图标
 - 方法 3 行为与修复前一致（无回归）

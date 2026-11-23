@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  D254 复现语料（纯 PSI）：放在 repro-d254/ 而非 mapper/ 目录——
+  application.yml 的 mapper-locations 是 classpath*:mapper/*.xml，这里不进启动期绑定，
+  插件预览直接按文件解析，不影响 demo 运行。
+-->
+<mapper namespace="cn.song.mybatisplusdemo.repro.d254.D254UserMapper">
+
+    <!--
+      resultMap 补全点：column / property 候选里不应出现静态字段
+      （serialVersionUID、TABLE_NAME、LOG_TAG、VERSION_TAG）；只映射子类语义（created_at → createTime）。
+    -->
+    <resultMap id="D254UserResultMap" type="cn.song.mybatisplusdemo.repro.d254.D254UserEntity">
+        <id column="id" property="id"/>
+        <result column="created_at" property="createTime"/>
+        <result column="username" property="username"/>
+        <result column="nickname" property="nickname"/>
+    </resultMap>
+
+    <!-- foreach 的 item 属性补全：光标放进 #{item.|} 处，候选同样不应含静态字段 -->
+    <select id="queryByXml" resultMap="D254UserResultMap">
+        SELECT id, created_at, username, nickname, version, deleted
+        FROM d254_user
+        <where>
+            <foreach collection="list" item="item" separator=" OR ">
+                username = #{item.username}
+            </foreach>
+        </where>
+    </select>
+</mapper>

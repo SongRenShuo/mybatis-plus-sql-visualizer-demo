@@ -5,12 +5,12 @@ import lombok.Data;
 import java.io.Serializable;
 
 /**
- * 设备联查结果 DTO（复刻用户现场 {@code ExpPreMasterFileDTO} 的用法）。
+ * 设备联查结果 DTO（演示形态，类名已脱敏）。
  *
  * @author SongRenShuo
  */
 @Data
-public class ExpPreMasterFileDTO implements Serializable {
+public class DeviceStationDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -20,5 +20,5 @@ public class ExpPreMasterFileDTO implements Serializable {
 
     private Integer stationId;
 
-    private String deviceType;
+    private String stationName;
 }

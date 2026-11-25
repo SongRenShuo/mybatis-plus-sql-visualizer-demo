@@ -1,9 +1,11 @@
-package cn.song.mpjdemo.customwrapper;
+package cn.song.customwrapperdemo.service;
 
-import cn.song.mpjdemo.dto.DeviceStationDTO;
-import cn.song.mpjdemo.entity.DeviceInfoEntity;
-import cn.song.mpjdemo.entity.StationInfoEntity;
-import cn.song.mpjdemo.mapper.DeviceInfoMapper;
+import cn.song.customwrapperdemo.customwrapper.CustomJoinWrapper;
+import cn.song.customwrapperdemo.customwrapper.DeviceJoinRepository;
+import cn.song.customwrapperdemo.dto.DeviceStationDTO;
+import cn.song.customwrapperdemo.entity.DeviceInfoEntity;
+import cn.song.customwrapperdemo.entity.StationInfoEntity;
+import cn.song.customwrapperdemo.mapper.DeviceInfoMapper;
 import com.github.yulichang.wrapper.MPJLambdaWrapper;
 import org.springframework.stereotype.Service;
 
@@ -12,17 +14,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 复刻「ServiceImpl 是 plus 的，selectJoinList 预览无法触发」的调用点（演示形态，类名已脱敏）。
+ * 业务调用点（演示形态，类名已脱敏）。
  *
- * <p>三组用例，用于区分缺口层级：</p>
- * <ol>
- *   <li>{@link #queryDeviceList(Integer)}：自研 wrapper 子类 {@link CustomJoinWrapper}
- *       + 自研 Service 封装（现场原样结构）。</li>
- *   <li>{@link #queryDeviceListWithJoin(Integer)}：同上，但 wrapper 链带
- *       {@code leftJoin + select}，验证联表渲染是否被识别。</li>
- *   <li>{@link #queryDeviceListOfficialWrapper(Integer)}：对照组，wrapper 换成 MPJ 官方
- *       {@code MPJLambdaWrapper} + Mapper 直调。</li>
- * </ol>
+ * <p>三个方法分别对应：自研 wrapper + Service 封装（现场结构原样）、带 leftJoin 的联表形态、
+ * 官方 MPJLambdaWrapper + Mapper 直调对照组。</p>
  *
  * @author SongRenShuo
  */
@@ -36,7 +31,7 @@ public class DeviceJoinQueryService {
     private DeviceInfoMapper deviceInfoMapper;
 
     /**
-     * 现场结构原样：自研 wrapper 子类 + Service 封装调用。
+     * 自研 wrapper + Repository 封装调用（现场结构原样）。
      */
     public List<DeviceStationDTO> queryDeviceList(Integer schemeId) {
         List<String> deviceNames = new ArrayList<>();
@@ -54,7 +49,7 @@ public class DeviceJoinQueryService {
     }
 
     /**
-     * 联表形态：自研 wrapper 子类 + leftJoin/select，验证 join 段能否进入预览。
+     * 联表形态：leftJoin + selectAll/select。
      */
     public List<DeviceStationDTO> queryDeviceListWithJoin(Integer schemeId) {
         CustomJoinWrapper<DeviceInfoEntity> wrapper = new CustomJoinWrapper<>();
@@ -67,15 +62,11 @@ public class DeviceJoinQueryService {
     }
 
     /**
-     * 对照组：官方 MPJLambdaWrapper + Mapper 直调（绕过自研 Service 封装）。
+     * 对照组：官方 MPJLambdaWrapper + Mapper 直调。
      */
     public List<DeviceStationDTO> queryDeviceListOfficialWrapper(Integer schemeId) {
-        List<String> deviceNames = new ArrayList<>();
-        deviceNames.add("gateway-01");
-        deviceNames.add("sensor-02");
         MPJLambdaWrapper<DeviceInfoEntity> wrapper = new MPJLambdaWrapper<>();
         wrapper.eq(DeviceInfoEntity::getShareSchemeId, schemeId);
-        wrapper.in(DeviceInfoEntity::getDeviceName, deviceNames);
         wrapper.ne(DeviceInfoEntity::getStationId, 0);
         return deviceInfoMapper.selectJoinList(DeviceStationDTO.class, wrapper);
     }

@@ -1,4 +1,4 @@
-package cn.song.mpjdemo.customwrapper;
+package cn.song.customwrapperdemo.customwrapper;
 
 /**
  * 自研框架的 join wrapper 抽象基类（演示形态，类名已脱敏）。

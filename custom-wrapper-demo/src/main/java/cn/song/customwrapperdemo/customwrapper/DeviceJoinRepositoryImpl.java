@@ -1,7 +1,7 @@
-package cn.song.mpjdemo.customwrapper;
+package cn.song.customwrapperdemo.customwrapper;
 
-import cn.song.mpjdemo.entity.DeviceInfoEntity;
-import cn.song.mpjdemo.mapper.DeviceInfoMapper;
+import cn.song.customwrapperdemo.entity.DeviceInfoEntity;
+import cn.song.customwrapperdemo.mapper.DeviceInfoMapper;
 import org.springframework.stereotype.Service;
 
 /**

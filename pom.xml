@@ -23,6 +23,12 @@
         <module>mp-jar-model-lib</module>
         <module>mybatis-plus-demo</module>
         <module>mybatis-plus-join-demo</module>
+        <!--
+          自研 Wrapper 分层 + Service 封装复现（D256）：四层自研 wrapper 类名、FrameworkService
+          转发、Repository 注入；独立模块 + HTTP 端点（8083），复用 mpj_demo 库的
+          car_device_info / station_info（表由 mybatis-plus-join-demo 的 db/schema.sql 建）。
+        -->
+        <module>custom-wrapper-demo</module>
         <module>jpa-hibernate-demo</module>
         <!-- @Embedded 嵌入列前缀（Hibernate component-path 命名）复现用例；见模块 README -->
         <module>jpa-embedded-prefix-demo</module>

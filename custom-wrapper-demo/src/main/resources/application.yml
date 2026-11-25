@@ -1,0 +1,24 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: custom-wrapper-demo
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 复用 mybatis-plus-join-demo 的 mpj_demo 库（car_device_info / station_info 已由
+    # mybatis-plus-join-demo/src/main/resources/db/schema.sql 建好）
+    url: jdbc:mysql://localhost:3306/mpj_demo?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&sessionVariables=sql_mode=ANSI_QUOTES
+    username: root
+    password: root
+
+mybatis-plus:
+  type-aliases-package: cn.song.customwrapperdemo.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    # StdOutImpl：控制台能看到真实 SQL；同时 agent 通道照常上报（两条通道并存）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+logging:
+  level:
+    cn.song.customwrapperdemo.mapper: debug

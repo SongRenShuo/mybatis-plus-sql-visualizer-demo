@@ -1,4 +1,4 @@
-package cn.song.mpjdemo.customwrapper;
+package cn.song.customwrapperdemo.customwrapper;
 
 /**
  * 自研框架的 lambda 联表中间基类（演示形态，类名已脱敏）。

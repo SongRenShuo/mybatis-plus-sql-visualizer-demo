@@ -1,11 +1,11 @@
-package cn.song.mpjdemo.dto;
+package cn.song.customwrapperdemo.dto;
 
 import lombok.Data;
 
 import java.io.Serializable;
 
 /**
- * 设备联查结果 DTO（演示形态，类名已脱敏）。
+ * 设备联查结果 DTO。
  *
  * @author SongRenShuo
  */

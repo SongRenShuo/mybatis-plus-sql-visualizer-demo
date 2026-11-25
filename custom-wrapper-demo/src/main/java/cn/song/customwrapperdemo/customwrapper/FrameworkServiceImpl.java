@@ -1,4 +1,4 @@
-package cn.song.mpjdemo.customwrapper;
+package cn.song.customwrapperdemo.customwrapper;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -10,9 +10,8 @@ import java.util.Map;
 /**
  * 自研框架的通用 Service 实现（演示形态，类名已脱敏）。
  *
- * <p>结构等价于现场：所有 selectJoin* 方法都转发给 {@code getBaseMapper()}，
- * 也就是把「Service 接口 → Mapper 默认方法」跳了一级。预览链路若只认直接写在调用点的
- * mapper 字段，就会在这里断掉。</p>
+ * <p>所有 selectJoin* 方法都转发给 {@code getBaseMapper()}——把「Service 接口 → Mapper
+ * 默认方法」跳了一级。运行时调用栈里这一层就是「自研框架转发帧」。</p>
  *
  * @param <M> MPJ Mapper 类型
  * @param <T> 主表实体类型

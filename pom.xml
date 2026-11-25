@@ -57,6 +57,10 @@
         <module>shadow-entity-demo</module>
         <!-- Oracle 增强捕获复现语料：MyBatis-Plus 业务 SQL 全走 PreparedStatement，见模块 README -->
         <module>oracle-demo</module>
+        <!-- Gauss 双模块并行捕获复验 A：8091，表 gm_item_a -->
+        <module>gauss-multi-module-a</module>
+        <!-- Gauss 双模块并行捕获复验 B：8092，表 gm_item_b -->
+        <module>gauss-multi-module-b</module>
         <!--
           JDK 1.6 时代栈语料：Spring Boot 1.5.22 + 内嵌 Tomcat 7 + MyBatis 3.4 + Connector/J 5.1。
           编译与测试强制走 toolchains 的真 JDK 6（mvnd 宿主 JVM 17 不能 -target 1.6），

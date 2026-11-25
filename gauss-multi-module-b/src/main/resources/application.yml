@@ -1,0 +1,29 @@
+server:
+  port: 8092
+
+spring:
+  application:
+    name: gauss-multi-module-b
+  datasource:
+    driver-class-name: com.huawei.gaussdb.jdbc.Driver
+    # 测试服务器 GaussDB Kernel 503.1.0，兼容模式 A
+    url: jdbc:gaussdb://103.36.220.245:25882/xc3_test
+    username: xc3
+    password: Xc3_gaussdb_2026
+    hikari:
+      maximum-pool-size: 4
+      minimum-idle: 1
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    # 必须是 Slf4jImpl：复验判据依赖 Spring Boot 标准日志行首的 PID 字段，
+    # StdOutImpl 直写 System.out 没有 PID 前缀，会让行级归属判据失效。
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    banner: false
+
+logging:
+  level:
+    root: INFO
+    cn.song.gaussmultib.mapper: DEBUG

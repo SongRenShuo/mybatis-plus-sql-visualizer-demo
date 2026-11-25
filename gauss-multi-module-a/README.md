@@ -38,3 +38,11 @@ java -jar gauss-multi-module-a/target/gauss-multi-module-a-1.0.0.jar
 2. 保持 A 运行，再启动 B；
 3. 再对 A 调 `/item/pulse`，观察 A 的 SQL 是否仍被插件捕获；
 4. 两个模块的日志都必须是带 PID 的 Spring Boot 标准格式。`application.yml` 里 `log-impl` 固定为 `Slf4jImpl`，不要改成 `StdOutImpl`——后者直写 System.out，没有 PID 前缀，行级归属判据就不成立了。
+
+## 观察点（判「有没有丢」看哪里）
+
+- 面板底部读数：`增强：已挂载 pid=…` 是在线 agent 会话的目标进程；`控制台：已挂载 N 个，已扫描 M 行｜让位丢弃 SQL 行 K` 是回落通道的读数。
+- 两种走法都要跑：
+  - 只给 A 点捕获（B 不挂 agent）：A 的行由 agent 产出，B 的行应回落控制台桥解析——两边都该有 SQL。
+  - A、B 各点一次捕获：两个 pid 都进健康会话集，控制台行按 PID 归属让位，两条 SQL 都必须由各自的 agent 上报。若 A 的 pid 在会话集里、面板却不收 A 的 SQL，同时 `让位丢弃 SQL 行` 在涨，就是「agent 没产出 + 桥已让位」的双哑形态。
+- 本地日志里 SQL 行是否齐全，与插件面板是否收到是两件事：先 grep 各自日志确认 `==>  Preparing:` 三段在场且行首 PID 对得上，再看面板。

@@ -38,3 +38,5 @@ java -jar gauss-multi-module-b/target/gauss-multi-module-b-1.0.0.jar
 2. 保持 A 运行，再启动 B（本模块），用 `curl http://127.0.0.1:8092/item/pulse?times=5` 确认 B 自己的 SQL 正常；
 3. 再对 A 调 `/item/pulse`，观察 A 的 SQL 是否仍被插件捕获；
 4. 两个模块的日志都必须是带 PID 的 Spring Boot 标准格式。`application.yml` 里 `log-impl` 固定为 `Slf4jImpl`，不要改成 `StdOutImpl`——后者直写 System.out，没有 PID 前缀，行级归属判据就不成立了。
+
+观察点（面板读数、两种挂载走法、日志与面板分开看）见 [模块 A 的 README](../gauss-multi-module-a/README.md#观察点判有没有丢看哪里)，两边口径一致。

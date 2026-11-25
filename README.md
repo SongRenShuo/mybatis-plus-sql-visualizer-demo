@@ -114,7 +114,8 @@ cd mybatis-plus-demo && mvn clean compile
 
 ## 数据库初始化
 
-运行（而非仅代码解析）时需要 MySQL，各子项目用独立库，建表脚本随仓库维护，与实体类逐列对齐：
+运行（而非仅代码解析）时需要 MySQL；`gauss-multi-module-a/b` 改用 GaussDB（同一 `xc3_test` 库，各用一张表）。
+各子项目用独立库/表，建表脚本随仓库维护，与实体类逐列对齐：
 
 | 数据库 | 脚本 | 初始化方式 |
 |--------|------|------|
@@ -125,6 +126,8 @@ cd mybatis-plus-demo && mvn clean compile
 | orm_demo | `multi-orm-demo/src/main/resources/db/schema.sql` | 手工执行 |
 | selfdev_demo | `selfdev-framework-demo/src/main/resources/db/schema.sql` | **自动**（`spring.sql.init`，每次启动重建） |
 | jdk16_demo | `jdk16-demo/src/main/resources/db/schema.sql` | **自动**（Boot 1.x `spring.datasource.initialize`，每次启动重建） |
+| xc3_test（gm_item_a） | `gauss-multi-module-a/src/main/resources/db/schema-gaussdb.sql` | 手工执行（GaussDB，PG 族口径） |
+| xc3_test（gm_item_b） | `gauss-multi-module-b/src/main/resources/db/schema-gaussdb.sql` | 手工执行（GaussDB，PG 族口径） |
 
 脚本可重复执行（自带 DROP TABLE），含初始化数据；实体新增表时须同步维护对应脚本。
 

@@ -1,0 +1,13 @@
+{
+  "dialect": "mysql",
+  "schema": "demo",
+  "table": "user",
+  "sql": "UPDATE user SET status = 0 WHERE id IN (1, 2, 3)",
+  "pk": ["id"],
+  "columns": [
+    { "name": "id", "type": "bigint" },
+    { "name": "username", "type": "varchar(64)" },
+    { "name": "status", "type": "tinyint" },
+    { "name": "age", "type": "int" }
+  ]
+}

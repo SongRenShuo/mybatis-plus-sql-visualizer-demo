@@ -1,5 +1,13 @@
 # jdk16-demo —— JDK 1.6 时代栈语料
 
+> **现状（2026-11-29 起）**：这个模块已改成 **`java.version = 1.8`**，`maven-toolchains-plugin`
+> 整块拆掉，编译与测试都落在宿主 JDK 上。原因：插件侧验收夹具用了方法引用（`User::getName`）
+> 这类 8+ 语法，1.6 源级编不过。
+> 所以下面「真 JDK 6 上跑通」的描述是**历史形态的记录，不再是当前配置**；Tomcat 7 / Connector-J 5.1 /
+> jackson 2.7 这三条降级是当年 Java 6 配方的遗留，在 1.8 上照常可用，未回滚。
+> 要恢复「真 JDK6 编译」实证，把 `pom.xml` 的 `java.version` 改回 `1.6` 并重新加回 toolchain 插件
+> （原配置见本文「前置条件」一节与 git 历史 `754b6f39`）。
+
 Sql Visualizer 插件的「老栈」语料子项目：真 JDK 1.6 上编译、测试与运行的最小 SpringBoot + MyBatis 全链路，
 覆盖「接口 + 实现类 + 实体类」的经典分层形态。插件侧用途：老字节码/老容器环境下的 SQL 捕获与预览回归宿主。
 

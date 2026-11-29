@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  验收夹具（可删除）：给 D 组命令提供靶子。
+  故意留三处问题：无 where 的 delete、重复的 statement id、引用不存在的 sql 片段。
+-->
+<mapper namespace="cn.song.jdk16demo.mapper.AcceptanceMapper">
+
+    <resultMap id="acceptanceMap" type="cn.song.jdk16demo.entity.User">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="age" column="age"/>
+        <result property="status" column="status"/>
+    </resultMap>
+
+    <select id="findById" resultMap="acceptanceMap">
+        select id, name, age, status from `user` where id = #{id}
+    </select>
+
+    <select id="findByName" resultMap="acceptanceMap">
+        select id, name, age, status from `user` where name like '%${keyword}%' order by age
+    </select>
+
+    <delete id="clearAll">
+        delete from `user`
+    </delete>
+
+    <update id="touchAge">
+        update `user` set age = age + 1 where status = 0
+    </update>
+
+    <select id="brokenInclude" resultMap="acceptanceMap">
+        select <include refid="noSuchFragment"/> from `user`
+    </select>
+
+    <select id="findById" resultMap="acceptanceMap">
+        select id from `user` where id = #{id}
+    </select>
+
+</mapper>

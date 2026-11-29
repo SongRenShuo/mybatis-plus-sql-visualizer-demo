@@ -14,9 +14,12 @@
     形态要点（详见模块 README）：
     - Boot 1.5 线最后一版 1.5.22.RELEASE：官方口径默认 Java 7，Java 6 需「附加配置」＝
       内嵌容器降级 Tomcat 7.0.x（官方 howto §73.16 Use Tomcat 7）+ 单独补 tomcat-juli；
-    - java.version=1.6：编译走 toolchains 选中的真 JDK 6 javac（mvnd 宿主 JVM 是 17，
-      JDK 17 javac 不支持 -target 1.6，不能用宿主编译器凑数）；
-    - mysql.version 覆盖为 5.1.49：Connector/J 8.x 要 Java 8，JDK 6 只能跑 5.1 线
+    - java.version=1.8：2026-11-29 起不再用 toolchain 拉真 JDK 6 javac（原为 1.6 + toolchains，
+      见 README「历史形态」一节）。选 1.8 是因为插件侧验收夹具用了方法引用/Stream 这类 8+ 语法，
+      宿主 JVM 也能直接编；代价是这个模块不再是「真 JDK6 编译」的实证语料。
+      下面 Tomcat 7 / mysql 5.1 / jackson 2.7 三条降级是当年 Java 6 配方的遗留，在 1.8 上照常可用，
+      要升版本另开一单。
+    - mysql.version 覆盖为 5.1.49：Connector/J 8.x 要 Java 8，当年 JDK 6 只能跑 5.1 线
       （本机 root 为 mysql_native_password，5.1 驱动可直连 MySQL 8）。
   -->
   <parent>
@@ -27,13 +30,14 @@
   </parent>
 
   <properties>
-    <java.version>1.6</java.version>
-    <!-- 官方 howto §73.16：Tomcat 7 = Servlet 3.0 / Java 6+，是 Java 6 运行 Boot 1.5 的官方配方 -->
+    <java.version>1.8</java.version>
+    <!-- 官方 howto §73.16：Tomcat 7 = Servlet 3.0 / Java 6+，当年是 Java 6 跑 Boot 1.5 的配方；
+         现在按 1.8 编，这条留作语料，不影响编译 -->
     <tomcat.version>7.0.109</tomcat.version>
-    <!-- JDK 6 能跑的最后一条 Connector/J 5.1 线（Boot 1.5 默认管理 5.1.47，这里统一到最后版） -->
+    <!-- 当年 JDK 6 能跑的最后一条 Connector/J 5.1 线（Boot 1.5 默认管理 5.1.47，这里统一到最后版） -->
     <mysql.version>5.1.49</mysql.version>
     <!-- jackson-databind 2.8.0 起就是 Java 7 字节码（javap 实测 major 51），2.7.9 是最后一条 Java 6 线（实测 major 50）；
-         走 Boot 的 jackson.version → jackson-bom 属性入口全线降级 -->
+         走 Boot 的 jackson.version → jackson-bom 属性入口全线降级。1.8 下不再是硬约束，留作语料 -->
     <jackson.version>2.7.9</jackson.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
@@ -90,47 +94,23 @@
 
   <build>
     <plugins>
-      <!--
-        本模块的编译与测试都必须在真 JDK 6 上进行：
-        - maven-compiler（fork javac）与 surefire（fork 测试 JVM）都会选这条 toolchain；
-        - toolchain 实体在 ~/.m2/toolchains.xml（version 1.6 → D:/HuanJing/Java/jdk1.6.0_119）；
-        - 没有该 toolchain 时构建直接失败——刻意设计：JDK 6 语料不允许被高版本 javac 静默代编。
-      -->
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-toolchains-plugin</artifactId>
-        <version>3.1.0</version>
-        <executions>
-          <execution>
-            <goals>
-              <goal>toolchain</goal>
-            </goals>
-          </execution>
-        </executions>
-        <configuration>
-          <toolchains>
-            <jdk>
-              <version>1.6</version>
-            </jdk>
-          </toolchains>
-        </configuration>
-      </plugin>
       <plugin>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
       </plugin>
       <!--
-        Boot 1.5 parent 固定 surefire 2.18.1：实测该版本不把 toolchain 落到 fork 出的测试 JVM
-        （fork 的是宿主 JVM，mvnd 下即 17）；升 2.22.2 后 fork 落在 toolchain 的真 JDK 6 上
-        （surefire XML java.version=1.6.0-119 实证，见模块 README 验证记录）。
+        2.22.2 是当年为了「让 toolchain 落到 fork 出的测试 JVM」才升的（Boot 1.5 parent 默认 2.18.1）。
+        toolchain 在 2026-11-29 拆掉后这条理由不成立了，但保留钉版没有副作用，先不动。
       -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <version>2.22.2</version>
         <configuration>
-          <!-- JDK 6 是 PermGen 时代；控制台按 UTF-8 输出（JVM 默认跟随系统 GBK，会乱码） -->
-          <argLine>-XX:MaxPermSize=256m -Dfile.encoding=UTF-8</argLine>
+          <!-- 换成 1.8 编后测试 JVM 是宿主 JDK（mvnd 下是 17）：
+               -XX:MaxPermSize 在 JDK 17 上是「Unrecognized VM option」直接起不来，故去掉；
+               只保留控制台编码（JVM 默认跟随系统 GBK，会乱码）。 -->
+          <argLine>-Dfile.encoding=UTF-8</argLine>
         </configuration>
       </plugin>
     </plugins>

@@ -2,6 +2,7 @@ target/
 *.class
 *.log
 .idea/
+.openidea/
 *.iml
 .vscode/
 .DS_Store

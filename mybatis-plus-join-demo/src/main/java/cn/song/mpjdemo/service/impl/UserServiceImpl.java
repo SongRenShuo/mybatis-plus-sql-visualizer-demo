@@ -204,4 +204,65 @@ public class UserServiceImpl implements UserService {
                                 w -> w.eq(AddressDO::getStatus, 1)));
         return list;
     }
+
+    /**
+     * 验收靶子 D294/D303：selectAll(关联实体.class) 按实体展开列。
+     * 验证点：主表 selectAll(UserDO.class) + 关联表 selectAll(AddressDO.class) 同时存在时，
+     * 预览的 SELECT 列必须按各自实体展开成 t.*（主表列）+ t1.*（联表列），
+     * 不得只展开主表、把关联实体的 selectAll 吞掉。
+     * 期望形态：SELECT t.id, t.name, … , t1.id, t1.user_id, t1.tel, … FROM user t
+     * LEFT JOIN user_address t1 ON t1.user_id = t.id WHERE t.id = 1
+     */
+    @Override
+    public List<UserDTO> selectAllJoinedEntity() {
+        MPJLambdaWrapper<UserDO> wrapper = JoinWrappers.lambda(UserDO.class)
+                .selectAll(UserDO.class)
+                .selectAll(AddressDO.class)
+                .leftJoin(AddressDO.class, AddressDO::getUserId, UserDO::getId)
+                .eq(UserDO::getId, 1);
+        return userMapper.selectJoinList(UserDTO.class, wrapper);
+    }
+
+    /**
+     * 验收靶子 D294/D303：selectAll(关联实体.class, "别名") 的第二参是「表别名」而不是「列前缀」。
+     * 验证点：预览应渲染成 a.id, a.user_id, a.tel, …，此前会误把别名拼成列名前缀（如 t.aid 这类错形态）。
+     * 期望形态：SELECT a.id, a.user_id, a.tel, … FROM user t
+     * LEFT JOIN user_address a ON a.user_id = t.id WHERE t.id = 1
+     */
+    @Override
+    public List<UserDTO> selectAllWithTableAlias() {
+        MPJLambdaWrapper<UserDO> wrapper = JoinWrappers.lambda(UserDO.class)
+                .selectAll(AddressDO.class, "a")
+                .leftJoin(AddressDO.class, "a", AddressDO::getUserId, UserDO::getId)
+                .eq(UserDO::getId, 1);
+        return userMapper.selectJoinList(UserDTO.class, wrapper);
+    }
+
+    /**
+     * 验收靶子 D294/D303 对照：单表 selectAll(UserDO.class) 且无 join。
+     * 验证点：无关联表时仍按主表默认别名 t 展开（t.id, t.name, t.age, t.sex, t.head_img），
+     * 用于确认「按实体展开」逻辑不会因为缺少联表而退化。
+     */
+    @Override
+    public List<UserDTO> selectAllAliasedNoJoin() {
+        MPJLambdaWrapper<UserDO> wrapper = JoinWrappers.lambda(UserDO.class)
+                .selectAll(UserDO.class);
+        return userMapper.selectJoinList(UserDTO.class, wrapper);
+    }
+
+    /**
+     * 验收靶子（可选）：selectFilter(Class, Predicate) 过滤 selectAll 展开的列。
+     * 验证点：selectAll(AddressDO.class) 之后 selectFilter 排除 id 列，
+     * 预览的关联表列里应缺少 t1.id，其余列照常展开。
+     */
+    @Override
+    public List<UserDTO> selectAllFilteredColumns() {
+        MPJLambdaWrapper<UserDO> wrapper = JoinWrappers.lambda(UserDO.class)
+                .selectAll(UserDO.class)
+                .selectAll(AddressDO.class)
+                .selectFilter(AddressDO.class, s -> !"id".equals(s.getColumn()))
+                .leftJoin(AddressDO.class, AddressDO::getUserId, UserDO::getId)
+                .eq(UserDO::getId, 1);
+        return userMapper.selectJoinList(UserDTO.class, wrapper);
+    }
 }

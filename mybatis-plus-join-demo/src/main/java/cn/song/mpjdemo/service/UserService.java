@@ -63,4 +63,24 @@ public interface UserService {
      * fill 填充用例（MPJ 1.5.1+）
      */
     List<UserDTO> selectFill();
+
+    /**
+     * 验收靶子 D294/D303：selectAll(关联实体.class) 按该实体展开列（主表 + 联表都要展开）
+     */
+    List<UserDTO> selectAllJoinedEntity();
+
+    /**
+     * 验收靶子 D294/D303：selectAll(关联实体.class, "表别名")，别名加在列前而不是拼进列名
+     */
+    List<UserDTO> selectAllWithTableAlias();
+
+    /**
+     * 验收靶子 D294/D303 对照：单表 selectAll(UserDO.class)，仍用主表别名 t 展开
+     */
+    List<UserDTO> selectAllAliasedNoJoin();
+
+    /**
+     * 验收靶子（可选）：selectFilter(Class, Predicate) 过滤 selectAll 展开的列
+     */
+    List<UserDTO> selectAllFilteredColumns();
 }

@@ -241,4 +241,31 @@ public class WrapperExtServiceImpl implements WrapperExtService {
                 .eq(User::getId, id)
                 .last("limit 10"));
     }
+
+    /**
+     * 验收靶子 D305：UPDATE 语句尾部的 last("LIMIT n") 必须落到 SQL 末尾。
+     * 验证点：LambdaUpdateWrapper 的 last 尾缀进语句模型后由 SqlGenerator 按方言能力渲染，
+     * MySQL 应出 `UPDATE user SET status = ? WHERE id = ? LIMIT 5`，
+     * meta 影响面读数是「至多 5 行」而不是「命中行全改」。
+     */
+    @Override
+    public boolean updateByIdWithLimitTail(Integer id, Integer status) {
+        return userService.update(new LambdaUpdateWrapper<User>()
+                .set(User::getStatus, status)
+                .eq(User::getId, id)
+                .last("LIMIT 5"));
+    }
+
+    /**
+     * 验收靶子 D297：写语句里多次 last 只有最后一次生效（MP 单槽覆盖），
+     * 且该条必须是 limit 形态——出 LIMIT 10、不出 AND version = 1。
+     */
+    @Override
+    public boolean updateByIdWithOverwrittenTail(Integer id, Integer status) {
+        return userService.update(new LambdaUpdateWrapper<User>()
+                .set(User::getStatus, status)
+                .eq(User::getId, id)
+                .last("AND version = 1")
+                .last("limit 10"));
+    }
 }

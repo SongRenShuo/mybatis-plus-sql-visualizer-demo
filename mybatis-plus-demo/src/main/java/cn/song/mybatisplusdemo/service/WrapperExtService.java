@@ -103,4 +103,14 @@ public interface WrapperExtService {
      * 验收靶子 D297/D308：删除族 last("limit 10") 尾缀渲染（MySQL 支持，openGauss/GaussDB 需提示）
      */
     boolean removeByIdWithLimitTail(Integer id);
+
+    /**
+     * 验收靶子 D305：UPDATE 语句尾部 last("LIMIT n") 落到 SQL 末尾（MySQL 出 LIMIT 5，影响面至多 5 行）
+     */
+    boolean updateByIdWithLimitTail(Integer id, Integer status);
+
+    /**
+     * 验收靶子 D297：写语句多次 last 单槽覆盖，只有最后一次（limit 10）生效
+     */
+    boolean updateByIdWithOverwrittenTail(Integer id, Integer status);
 }

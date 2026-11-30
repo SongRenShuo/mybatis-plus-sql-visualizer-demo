@@ -73,4 +73,14 @@ public interface WrapperAdvancedCoverageService {
      * insertBatchSomeColumn：自定义注入器批量插入（调用点语料）
      */
     int batchInsertSome(List<User> users);
+
+    /**
+     * 验收靶子 D289：链式 count() 终结在 groupBy 之后，预览应保留 GROUP BY（分组计数）
+     */
+    Long countGroupByStatus();
+
+    /**
+     * 验收靶子 D289 对照：QueryWrapper 字符串列 groupBy + selectCount
+     */
+    Long countGroupByStatusViaWrapper();
 }

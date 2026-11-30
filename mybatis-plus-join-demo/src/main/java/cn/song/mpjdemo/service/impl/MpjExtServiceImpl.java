@@ -215,4 +215,18 @@ public class MpjExtServiceImpl implements MpjExtService {
                 .orderByAsc(UserDO::getId);
         return userMapper.selectJoinList(UserDTO.class, wrapper);
     }
+
+    /**
+     * 验收靶子 D289（MPJ 官方口径）：selectCount(字段, 别名) + groupBy，分组计数。
+     * 验证点：预览必须生成 SELECT COUNT(t.id) AS total ... GROUP BY t.sex，
+     * 不得丢掉 groupBy 退化成全表 COUNT，也不得把聚合列塞进 WHERE。
+     * 用 selectJoinMaps 承接聚合结果（返回 Map，键为别名 total）。
+     */
+    @Override
+    public List<Map<String, Object>> selectCountGroupBy() {
+        MPJLambdaWrapper<UserDO> wrapper = JoinWrappers.lambda(UserDO.class)
+                .selectCount(UserDO::getId, "total")
+                .groupBy(UserDO::getSex);
+        return userMapper.selectJoinMaps(wrapper);
+    }
 }

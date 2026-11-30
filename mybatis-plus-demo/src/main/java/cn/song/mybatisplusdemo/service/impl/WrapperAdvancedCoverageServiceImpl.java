@@ -202,4 +202,32 @@ public class WrapperAdvancedCoverageServiceImpl implements WrapperAdvancedCovera
                 .like(User::getUsername, "张")
                 .orderByDesc(User::getCreateTime));
     }
+
+    /**
+     * 验收靶子 D289：链式 count() 终结在 groupBy 之后。
+     * 验证点：预览必须体现「分组计数」语义 —— GROUP BY 子句要保留，
+     * 而不是退化成全表 COUNT(*)（此前链式 count 会把 groupBy 丢掉）。
+     * 期望形态：SELECT COUNT(*) AS total FROM user GROUP BY status
+     */
+    @Override
+    public Long countGroupByStatus() {
+        // 本类只注入 userMapper（不改既有字段，避免移动既有行号），
+        // 故用 LambdaQueryChainWrapper 的公开构造器（BaseMapper 入参）构造同一条链，
+        // 等价于 userService.lambdaQuery()。
+        return new com.baomidou.mybatisplus.extension.conditions.query.LambdaQueryChainWrapper<>(userMapper)
+                .groupBy(User::getStatus)
+                .count();
+    }
+
+    /**
+     * 验收靶子 D289 对照：字符串列版 groupBy + BaseMapper.selectCount。
+     * 验证点：走 QueryWrapper 字符串列路径时同样要保留 GROUP BY，
+     * 且 COUNT 表达式不能被 select 列污染成 COUNT(status, ...) 这种多参数形态。
+     * 期望形态：SELECT COUNT(*) AS total FROM user GROUP BY status
+     */
+    @Override
+    public Long countGroupByStatusViaWrapper() {
+        return userMapper.selectCount(new QueryWrapper<User>()
+                .groupBy("status"));
+    }
 }

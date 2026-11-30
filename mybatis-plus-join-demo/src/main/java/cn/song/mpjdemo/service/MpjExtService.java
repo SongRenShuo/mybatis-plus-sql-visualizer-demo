@@ -66,4 +66,9 @@ public interface MpjExtService {
      */
     List<UserDTO> moreConditions(Map<com.baomidou.mybatisplus.core.toolkit.support.SFunction<UserDO, ?>, Object> allEq,
                                  Integer minAge, Integer maxAge, List<Integer> ids);
+
+    /**
+     * 验收靶子 D289（MPJ 官方口径）：selectCount(字段, 别名) + groupBy 分组计数
+     */
+    List<Map<String, Object>> selectCountGroupBy();
 }

@@ -93,4 +93,14 @@ public interface WrapperExtService {
      * XML Map 参数查询（Map 作为唯一参数）
      */
     List<User> selectByMapParamXml(Map<String, Object> params);
+
+    /**
+     * 验收靶子 D297：删除族 last("AND version = 1") 尾缀渲染进 DELETE 预览
+     */
+    boolean removeByIdWithVersionTail(User user);
+
+    /**
+     * 验收靶子 D297/D308：删除族 last("limit 10") 尾缀渲染（MySQL 支持，openGauss/GaussDB 需提示）
+     */
+    boolean removeByIdWithLimitTail(Integer id);
 }

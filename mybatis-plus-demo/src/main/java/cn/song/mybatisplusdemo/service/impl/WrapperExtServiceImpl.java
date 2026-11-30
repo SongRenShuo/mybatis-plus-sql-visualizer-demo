@@ -214,4 +214,31 @@ public class WrapperExtServiceImpl implements WrapperExtService {
     public List<User> selectByMapParamXml(Map<String, Object> params) {
         return userMapper.selectByMapParamXml(params);
     }
+
+    /**
+     * 验收靶子 D297：删除族的 last("AND …") 尾缀必须渲染进 DELETE 预览。
+     * 验证点：IService.remove(Wrapper) 生成 DELETE FROM user WHERE ... 时，
+     * LambdaQueryWrapper.last 里拼的 `AND version = 1` 要原样出现在语句末尾，
+     * 此前预览完全不带该尾缀，用户会以为删得更多。
+     * 期望形态：DELETE FROM user WHERE (id = ? AND version = 1)
+     */
+    @Override
+    public boolean removeByIdWithVersionTail(User user) {
+        return userService.remove(new LambdaQueryWrapper<User>()
+                .eq(User::getId, user.getId())
+                .last("AND version = 1"));
+    }
+
+    /**
+     * 验收靶子 D297/D308：删除族 last("limit 10") 尾缀渲染。
+     * 验证点：DELETE 末尾带 LIMIT 10（MySQL 原生支持；切 openGauss/GaussDB 时该方言
+     * 不支持 DELETE ... LIMIT，应仍按原样输出并给出提示，而不是静默丢弃）。
+     * 期望形态：DELETE FROM user WHERE (id = ?) LIMIT 10
+     */
+    @Override
+    public boolean removeByIdWithLimitTail(Integer id) {
+        return userService.remove(new LambdaQueryWrapper<User>()
+                .eq(User::getId, id)
+                .last("limit 10"));
+    }
 }

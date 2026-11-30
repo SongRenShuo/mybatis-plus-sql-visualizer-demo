@@ -22,4 +22,13 @@ public interface RoleMapper extends BaseMapper<Role> {
      * XML 动态 SQL：foreach 批量插入
      */
     int insertBatch(@Param("roles") List<Role> roles);
+
+    /**
+     * 验收靶子 T-XmlEntityDecode：<sql id> 片段内部同时含 &gt; / &lt; 实体，
+     * 预览在 {@code <include>} 处应把它们解回 &gt; / &lt; 本身，不得输出实体原文。
+     *
+     * <p>注：Role 实体只有 id / name / code / description 四列、无 age 等数值列，
+     * 故片段里对 id 做区间比较。</p>
+     */
+    List<Role> selectByIdRangeFragment(@Param("minId") Integer minId, @Param("maxId") Integer maxId);
 }

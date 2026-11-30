@@ -30,4 +30,27 @@
             (#{role.name}, #{role.code}, #{role.description})
         </foreach>
     </insert>
+
+    <!-- 验收靶子（T-XmlEntityDecode）：<sql id> 片段内部同时含 &gt; / &lt; 实体，
+         预览点 <include> 处应解回 > / < 本身，不得出现 &gt; 原文。
+         注：Role 实体只有 id / name / code / description 四个列，无 age 等数值列，
+         故这里对 id 做区间比较（只用于渲染靶子，不做真实业务查询）。 -->
+    <sql id="id_range_condition">
+        <if test="minId != null">
+            AND id &gt;= #{minId}
+        </if>
+        <if test="maxId != null">
+            AND id &lt; #{maxId}
+        </if>
+    </sql>
+
+    <select id="selectByIdRangeFragment" resultType="cn.song.mybatisplusdemo.entity.Role">
+        SELECT
+        <include refid="base_columns"/>
+        FROM role
+        <where>
+            <include refid="id_range_condition"/>
+        </where>
+        ORDER BY id
+    </select>
 </mapper>

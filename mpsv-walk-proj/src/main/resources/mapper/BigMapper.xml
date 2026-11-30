@@ -1,0 +1,3975 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="probe.perf.BigMapper">
+
+  <resultMap id="BaseResultMap" type="probe.perf.BigEntity">
+    <id column="id" property="id"/>
+    <result column="tenant_code" property="tenantCode"/>
+    <result column="amount" property="amount"/>
+    <result column="status" property="status"/>
+    <result column="create_time" property="createTime"/>
+    <result column="update_time" property="updateTime"/>
+    <result column="deleted" property="deleted"/>
+  </resultMap>
+
+  <sql id="Base_Column_List">
+    id, tenant_code, amount, status, create_time, update_time, deleted
+  </sql>
+
+  <sql id="Status_Filter">
+    <if test="status != null">
+      AND status = #{status}
+    </if>
+    <if test="tenantCode != null and tenantCode != ''">
+      AND tenant_code = #{tenantCode}
+    </if>
+  </sql>
+
+  <select id="selectById001" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById002" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus002" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById003" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById004" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById005" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus005" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById006" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById007" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById008" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus008" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById009" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById010" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById011" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus011" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById012" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById013" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById014" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus014" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById015" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById016" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById017" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus017" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById018" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById019" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById020" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus020" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById021" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById022" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById023" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus023" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById024" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById025" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById026" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus026" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById027" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById028" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById029" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus029" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById030" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById031" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById032" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus032" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById033" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById034" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById035" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus035" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById036" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById037" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById038" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus038" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById039" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById040" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById041" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus041" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById042" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById043" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById044" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus044" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById045" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById046" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById047" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus047" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById048" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById049" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById050" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus050" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById051" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById052" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById053" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus053" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById054" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById055" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById056" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus056" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById057" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById058" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById059" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus059" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById060" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById061" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById062" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus062" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById063" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById064" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById065" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus065" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById066" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById067" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById068" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus068" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById069" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById070" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById071" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus071" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById072" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById073" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById074" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus074" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById075" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById076" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById077" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus077" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById078" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById079" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById080" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus080" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById081" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById082" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById083" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus083" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById084" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById085" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById086" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus086" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById087" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById088" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById089" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus089" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById090" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById091" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById092" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus092" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById093" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById094" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById095" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus095" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById096" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById097" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById098" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus098" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById099" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById100" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById101" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus101" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById102" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById103" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById104" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus104" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById105" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById106" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById107" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus107" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById108" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById109" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById110" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus110" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById111" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById112" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById113" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus113" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById114" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById115" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById116" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus116" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById117" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById118" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById119" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus119" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById120" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById121" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById122" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus122" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById123" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById124" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById125" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus125" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById126" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById127" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById128" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus128" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById129" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById130" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById131" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus131" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById132" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById133" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById134" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus134" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById135" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById136" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById137" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus137" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById138" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById139" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById140" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus140" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById141" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById142" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById143" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus143" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById144" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById145" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById146" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus146" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById147" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById148" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById149" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus149" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById150" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById151" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById152" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus152" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById153" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById154" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById155" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus155" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById156" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById157" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById158" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus158" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById159" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById160" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById161" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus161" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById162" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById163" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById164" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus164" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById165" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById166" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById167" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus167" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById168" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById169" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById170" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus170" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById171" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById172" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById173" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus173" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById174" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById175" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById176" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus176" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById177" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById178" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById179" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus179" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById180" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById181" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById182" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus182" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById183" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById184" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById185" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus185" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById186" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById187" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById188" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus188" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById189" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById190" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById191" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus191" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById192" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById193" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById194" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus194" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById195" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById196" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById197" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus197" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectById198" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById199" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="selectById200" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      id = #{id}
+      AND deleted = 0
+      <if test="tenantCode != null and tenantCode != ''">
+        AND tenant_code = #{tenantCode}
+      </if>
+      <if test="status != null">
+        AND status = #{status}
+      </if>
+    </where>
+    ORDER BY id
+  </select>
+
+  <select id="listByStatus200" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    <where>
+      deleted = 0
+      <include refid="Status_Filter"/>
+    </where>
+    ORDER BY id DESC
+    LIMIT 100
+  </select>
+
+  <select id="selectPage" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+    FROM big_entity
+    WHERE deleted = 0
+    <include refid="Status_Filter"/>
+    ORDER BY id
+    LIMIT #{limit} OFFSET #{offset}
+  </select>
+
+</mapper>

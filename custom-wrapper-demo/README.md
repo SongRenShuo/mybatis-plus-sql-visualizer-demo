@@ -61,3 +61,27 @@ mvnd -o -pl custom-wrapper-demo spring-boot:run
 - 修复前：`CustomJoinWrapper` 声明行无 gutter 图标，`selectJoinList` 调用行点击无反应。
 - 修复后：声明行与 `selectJoinList` / `selectJoinOne` / `selectJoinMap` / `selectJoinCount`
   调用行都能直接预览；join 消费族不再输出 `WHERE id IN (?, ...)` 的错误 SQL。
+
+## 工具类真实形态（D264 第二组）
+
+第一组（`WrapperFilters` + `WrapperToolClassQueryService`）是「静态方法 + 具体类型 + 单个形参」
+的最简档，只隔离**调用形状**。第二组补的是真实用户代码里工具类常见、但最简档覆盖不到的
+**声明形态**。两组都遵守「一个方法只加一个新维度」，失败时才能精确归因。
+
+| 类 | 覆盖维度 |
+|---|---|
+| `service/WrapperRealWorldHelpers.java` | `@Component` 实例工具类：R1 实例单层、R2 工具类内部自查库再 `in()` 回填、R3 实例方法返回 wrapper |
+| `service/WrapperStaticHelpers.java` | S1 泛型形参（自类型上界）、S2/S3 同名重载、S4 变长参数 + 列对象传参、S5 构造并返回、S6 形参是官方基类型、S7 工具类内部嵌套 lambda 分组 |
+| `service/WrapperRealWorldQueryService.java` | RQ1–RQ11 调用点，每条方法注释里带 `expect`（应产出的完整条件集） |
+
+回归方式：插件每改一次，逐条点开预览，把产出与 `expect` 对齐。`?` 为占位符；
+标注「结构」的条目（如 `station_id IN (...)`）值只能在运行期确定，但条件本身必须出现。
+
+### 两条框架事实（用例被这两条约束，不是取舍）
+
+- 自研 `CustomJoinWrapper` 的链式方法（`eq()` 等）返回值是 `MPJLambdaWrapper` —— 四层自研基类
+  在 `BaseWrapper` 处没有重新绑定 `Children` 泛型，所以链式返回值不能当 `JoinBase` 实参。
+  因此「内联链当实参」只能用官方 wrapper（RQ4），自研侧走「工具类构造并返回」的形态（RQ5）。
+- `wrapper.and(nested -> ...)` 的回调形参静态类型是 `MPJLambdaWrapper<T>`，不是 `CustomJoinWrapper<T>`
+  （`Nested<Children, Children>` 的 `Children` 在 `MPJLambdaWrapper` 声明处就固定了）。
+  回调里能接住形参的 helper 只能声明成官方基类型（RQ11），插件按「实参声明类型」找方法会找不到。

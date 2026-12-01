@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>2.6.3</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>cn.song</groupId>
+  <artifactId>mp-big-demo</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <name>mp-big-demo</name>
+  <description>
+    纯 MyBatis-Plus 大规模性能语料工程，专供 mybatis-plus-sql-visualizer 插件的
+    索引 / 预览 / SQL 生成链路做规模压测。与仓内 cust-big-demo 的多 ORM 语料互补：
+    本工程只保留 MyBatis-Plus 一种 ORM 形态，但把单表 XML 体积、Statement 数量、
+    Wrapper 调用点密度和跨模块同名解析面拉到插件容易卡死的量级。
+    本工程独立聚合，不加入 demo 根 pom 的 modules（构建代价大，按需单独打开）。
+  </description>
+
+  <modules>
+    <module>mpb-common</module>
+    <module>mpb-canonical</module>
+    <module>mpb-wide</module>
+    <module>mpb-legacy</module>
+    <module>mpb-heavy-xml</module>
+    <module>mpb-web</module>
+  </modules>
+
+  <properties>
+    <java.version>1.8</java.version>
+    <maven.compiler.source>1.8</maven.compiler.source>
+    <maven.compiler.target>1.8</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    <mybatis-plus.version>3.5.7</mybatis-plus.version>
+  </properties>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <!--
+          大语料编译口径。注意：这里刻意不设置 fork / compilerArgs。
+          maven-compiler-plugin 默认在同进程内调 javac，编译内存吃的是 Maven 自己的堆，
+          所以要压内存只能从 MAVEN_OPTS 下手（见 README「构建」一节给的
+          -Xmx1536m -XX:+UseSerialGC -XX:CICompilerCount=2），写在 compilerArgs 里
+          的 -J 前缀只在 fork=true 时才生效，写错反而会编不过。
+        -->
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <configuration>
+            <encoding>UTF-8</encoding>
+            <source>1.8</source>
+            <target>1.8</target>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>cn.song</groupId>
+    <artifactId>mp-big-demo</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
+
+  <artifactId>mpb-common</artifactId>
+  <packaging>jar</packaging>
+  <name>mpb-common</name>
+  <description>
+    共享模块：统一响应体、分页参数、常量、枚举、工具类与跨模块 DTO。
+    手写维护（不由 tools/mpbgen 生成）。只依赖 MyBatis-Plus 的 core / extension，
+    不引 Spring，保证任何语料模块单独构建都能解析。
+  </description>
+
+  <dependencies>
+    <!-- 分页参数直接复用 MyBatis-Plus 的 Page，避免自定义分页壳。 -->
+    <dependency>
+      <groupId>com.baomidou</groupId>
+      <artifactId>mybatis-plus-core</artifactId>
+      <version>${mybatis-plus.version}</version>
+    </dependency>
+    <!--
+      PageParamUtil 需要 com.baomidou.mybatisplus.extension.plugins.pagination.Page，
+      这个类在 extension 构件里，不在 core。core 只提供 IPage 接口与 Wrapper。
+    -->
+    <dependency>
+      <groupId>com.baomidou</groupId>
+      <artifactId>mybatis-plus-extension</artifactId>
+      <version>${mybatis-plus.version}</version>
+    </dependency>
+  </dependencies>
+</project>

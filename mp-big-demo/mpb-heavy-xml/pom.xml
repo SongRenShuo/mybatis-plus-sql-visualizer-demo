@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>cn.song</groupId>
+    <artifactId>mp-big-demo</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
+
+  <artifactId>mpb-heavy-xml</artifactId>
+  <packaging>jar</packaging>
+  <name>mpb-heavy-xml</name>
+  <description>
+    大文件 MyBatis-Plus 语料：每张表 200+ 条 Statement、单个 mapper XML 4000+ 行，
+    对应接口同样 200+ 方法。压插件的 XML 整体解析、statement 索引与
+    「接口方法 → XML statement」跳转在大文件下的响应。生成方式见 ../tools/mpbgen/main.py。
+  </description>
+
+  <dependencies>
+    <dependency>
+      <groupId>cn.song</groupId>
+      <artifactId>mpb-common</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.baomidou</groupId>
+      <artifactId>mybatis-plus</artifactId>
+      <version>${mybatis-plus.version}</version>
+    </dependency>
+  </dependencies>
+</project>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>cn.song</groupId>
+    <artifactId>mp-big-demo</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
+
+  <artifactId>mpb-canonical</artifactId>
+  <packaging>jar</packaging>
+  <name>mpb-canonical</name>
+  <description>
+    标准 MyBatis-Plus 形态语料（主体）：@TableName / @TableId / @TableField / @TableLogic
+    实体 + BaseMapper 接口 + mapper XML，Service 里堆 QueryWrapper / LambdaQueryWrapper /
+    LambdaUpdateWrapper / Page 调用点。生成方式见 ../tools/mpbgen/main.py。
+  </description>
+
+  <dependencies>
+    <dependency>
+      <groupId>cn.song</groupId>
+      <artifactId>mpb-common</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <!--
+      用 com.baomidou:mybatis-plus 而非 boot-starter：语料只需要注解、BaseMapper、
+      Wrapper/Page 这些核心 API，不需要 Spring 容器，避免拖入 spring-boot 依赖链。
+      该构件传递 mybatis + jsqlparser，本地仓库均已具备（mvn -o 可解析）。
+    -->
+    <dependency>
+      <groupId>com.baomidou</groupId>
+      <artifactId>mybatis-plus</artifactId>
+      <version>${mybatis-plus.version}</version>
+    </dependency>
+  </dependencies>
+</project>

@@ -1,0 +1,42 @@
+{
+  "generator": "tools/mpbgen/main.py",
+  "modules": {
+    "canonical": {
+      "java": 5000,
+      "tables": 1000,
+      "xml": 1000
+    },
+    "heavyml": {
+      "java": 48,
+      "tables": 24,
+      "xml": 24
+    },
+    "legacy": {
+      "java": 1000,
+      "tables": 200,
+      "xml": 200
+    },
+    "web": {
+      "java": 0,
+      "tables": 0,
+      "xml": 0
+    },
+    "wide": {
+      "java": 1500,
+      "tables": 300,
+      "xml": 300
+    }
+  },
+  "scale": {
+    "canonical": 1000,
+    "heavyml": 24,
+    "legacy": 200,
+    "wide": 300
+  },
+  "seed": "20261130",
+  "totals": {
+    "java": 7548,
+    "tables": 1524,
+    "xml": 1524
+  }
+}

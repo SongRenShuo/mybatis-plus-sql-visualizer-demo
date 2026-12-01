@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>cn.song</groupId>
+    <artifactId>mp-big-demo</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
+
+  <artifactId>mpb-web</artifactId>
+  <packaging>jar</packaging>
+  <name>mpb-web</name>
+  <description>
+    宿主应用：把 mpb-canonical / mpb-wide / mpb-legacy / mpb-heavy-xml 四套语料的
+    Mapper 接进真实 Spring Boot 容器（H2 内存库），用来在运行态压插件的 SQL 捕获
+    链路——Wrapper 调用、XML 动态语句、分页、批量写全都能真跑一遍。
+    纯静态预览验收不需要启动本模块；它是给「运行态捕获 + 全量 SQL 走查」用的。
+  </description>
+
+  <dependencies>
+    <dependency>
+      <groupId>cn.song</groupId>
+      <artifactId>mpb-common</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>cn.song</groupId>
+      <artifactId>mpb-canonical</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>cn.song</groupId>
+      <artifactId>mpb-wide</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>cn.song</groupId>
+      <artifactId>mpb-legacy</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>cn.song</groupId>
+      <artifactId>mpb-heavy-xml</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+
+    <!--
+      boot-starter 而不是裸 mybatis-plus：宿主需要自动装配 SqlSessionFactory、
+      扫描 @Mapper、注入 MapperBean，这正是插件运行态捕获要看的真实链路。
+    -->
+    <dependency>
+      <groupId>com.baomidou</groupId>
+      <artifactId>mybatis-plus-boot-starter</artifactId>
+      <version>${mybatis-plus.version}</version>
+    </dependency>
+
+    <!--
+      H2 内存库：不依赖外部数据库，启动即可跑通全部 Statement。
+      版本必须显式锁定：Spring Boot 2.6.3 的 BOM 管理的是 h2 1.4.200，本机 ~/.m2
+      只有 2.2.224 / 2.3.232。不显式写版本时 `compile` 能过（h2 是 runtime scope，
+      编译期不解析），但 `package` / `spring-boot:run` 会报「The POM for
+      com.h2database:h2:jar:1.4.200 is missing」而失败。
+    -->
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <version>2.2.224</version>
+      <scope>runtime</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>

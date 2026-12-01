@@ -1,0 +1,35 @@
+server:
+  port: 8095
+
+spring:
+  application:
+    name: mpb-web
+  datasource:
+    # 内存库，进程退出即消失；MODE=MySQL 让语料里的 MySQL 方言 SQL（limit / 反引号等）能跑通，
+    # DATABASE_TO_LOWER=TRUE 让物理表名按小写解析（语料 @TableName 全是小写）。
+    url: jdbc:h2:mem:mpb;DB_CLOSE_DELAY=-1;MODE=MySQL;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  sql:
+    init:
+      # 不建表：本工程是静态预览语料，运行态只要容器能起来、Statement 能被解析即可。
+      # 需要真跑 count 时表会缺失，GenericQueryController 会把异常如实回显。
+      mode: never
+
+mybatis-plus:
+  # classpath*: 前缀是必须的：4 套语料的 mapper XML 分散在 4 个依赖 JAR 里，
+  # 只写 classpath: 只会扫到第一个命中的 jar（甚至只扫到本模块自己的 classes）。
+  mapper-locations: classpath*:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+logging:
+  level:
+    root: INFO
+    com.demo.mpb.web: INFO

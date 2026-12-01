@@ -73,5 +73,11 @@
           需 ~/.m2/toolchains.xml 提供 version=1.6 实体，缺它则本模块构建失败（刻意设计），见模块 README。
         -->
         <module>jdk16-demo</module>
+        <!--
+          嵌入列命名策略**写在 Java 配置类**里（不是 application.yml）的语料：实体与 @Embedded
+          值对象全在工程源码，模块自带 resources 但命名配置只在代码里——复现「模块已知 + 代码式
+          命名配置」判定漏扫致嵌入列丢段前缀（插件仓 T-EmbeddedNamingProbeGap），详见模块 README。
+        -->
+        <module>code-naming-embedded-demo</module>
     </modules>
 </project>

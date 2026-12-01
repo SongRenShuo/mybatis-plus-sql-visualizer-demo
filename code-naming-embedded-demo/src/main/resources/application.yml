@@ -1,0 +1,13 @@
+# 刻意只放普通配置：命名策略在 CodeNamingConfig（Java 代码）里，模块档的 resources 扫描看不见它。
+server:
+  port: 18081
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:codenaming
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: none

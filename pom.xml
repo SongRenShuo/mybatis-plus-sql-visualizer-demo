@@ -50,6 +50,14 @@
           （实体/嵌入类/仓库接口都在 JAR 里，宿主无源码）。单模块构建 demo 前需先
           install 后者，详见 jpa-jar-model-lib/README.md。
         -->
+        <!--
+          继承矩阵（插件仓 T-EntityInheritanceMatrix）的两份「父类来源」夹具，必须先于
+          jpa-jar-model-lib：后者以 provided 依赖按坐标引它们（实体在实体库、父类在别处）。
+          - jpa-jar-base-lib：父类在**另一个 jar**（E4）
+          - jpa-jar-src-parent：父类在**源码模块**（E2，走查时挂它的 src/main/java 源根）
+        -->
+        <module>jpa-jar-base-lib</module>
+        <module>jpa-jar-src-parent</module>
         <module>jpa-jar-model-lib</module>
         <module>jpa-jar-model-demo</module>
         <!--

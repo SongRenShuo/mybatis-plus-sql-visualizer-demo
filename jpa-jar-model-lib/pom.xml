@@ -36,6 +36,31 @@
             <artifactId>spring-boot-starter-data-jpa</artifactId>
             <scope>provided</scope>
         </dependency>
+
+        <!--
+          继承矩阵夹具的两个「父类来源」（T-EntityInheritanceMatrix 的 E4 / E2 格）：
+          - jpa-jar-base-lib：共享基类库，父类 SharedWmsBase 在**另一个 jar** → E4
+            （实体 WmsInventoryFromBase 在本 jar，父类在第二个 jar，跨 jar 解析）；
+          - jpa-jar-src-parent：源码侧父类，父类 SourceWmsBase 来自**源码根** → E2
+            （实体 WmsInventoryFromSrcBase 在本 jar，父类在 IDE 里是源码 PSI）。
+
+          两处都声明为 provided：本库只承载实体，不把基类库传递进宿主依赖树——
+          走查 E4 时插件侧要显式挂「实体 jar + 基类 jar」两个库根，走查 E2 时挂
+          「实体 jar + jpa-jar-src-parent 的 src/main/java 源根」，形态才不被 workspace 代换掉。
+          两个基类模块都不反向依赖本库（各自自建 @Embeddable），避免循环。
+        -->
+        <dependency>
+            <groupId>cn.song</groupId>
+            <artifactId>jpa-jar-base-lib</artifactId>
+            <version>1.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>cn.song</groupId>
+            <artifactId>jpa-jar-src-parent</artifactId>
+            <version>1.0.0</version>
+            <scope>provided</scope>
+        </dependency>
     </dependencies>
 
     <build>

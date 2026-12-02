@@ -52,6 +52,29 @@
             <artifactId>jpa-jar-model-lib</artifactId>
             <version>1.0.0</version>
         </dependency>
+
+        <!--
+          继承矩阵夹具（E4 / E2）的两个「父类来源」。实体库把它们声明为 provided（不传递），
+          但本宿主的 @EntityScan 指向整个 cn.song.jarlib.entity 包，会把 WmsInventoryFromBase /
+          WmsInventoryFromSrcBase 一并登记为受管类型——登记时要加载类，父类不在运行期 classpath
+          就是 NoClassDefFoundError（实测：cn/song/jarlib/base/SharedWmsBase）。故这里显式补两条
+          runtime 依赖，让本 demo 照常启动（ddl-auto=update 顺带建出两张新表）。
+
+          这不影响插件侧夹具形态：插件测试按坐标/路径自行挂「实体 jar + 基类 jar」（E4）或
+          「实体 jar + 源码根」（E2），与宿主 pom 无关。
+        -->
+        <dependency>
+            <groupId>cn.song</groupId>
+            <artifactId>jpa-jar-base-lib</artifactId>
+            <version>1.0.0</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>cn.song</groupId>
+            <artifactId>jpa-jar-src-parent</artifactId>
+            <version>1.0.0</version>
+            <scope>runtime</scope>
+        </dependency>
     </dependencies>
 
     <build>

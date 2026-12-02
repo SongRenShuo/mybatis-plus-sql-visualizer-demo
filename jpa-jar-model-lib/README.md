@@ -82,3 +82,28 @@ D:/HuanJing/Maven/maven-mvnd-1.0.3/bin/mvnd.cmd -pl jpa-jar-model-lib install -o
 
 注意：改动了本模块 resources 后，若走 JAR 态走查需重新 `mvnd install` 让资源进 JAR；
 workspace 代换态（默认）直接生效。
+
+## 继承矩阵夹具（T-EntityInheritanceMatrix 的 E4 / E2，20261202 新增）
+
+本模块新增两个实体，用来补插件继承矩阵的两个盲区格——它们的**父类不在本 jar 里**：
+
+| 实体 | 父类 | 父类在哪 | 格位 |
+|---|---|---|---|
+| `cn.song.jarlib.entity.WmsInventoryFromBase` | `cn.song.jarlib.base.SharedWmsBase` | **另一个 jar**：`jpa-jar-base-lib` | **E4** |
+| `cn.song.jarlib.entity.WmsInventoryFromSrcBase` | `cn.song.jarlib.srcbase.SourceWmsBase` | **源码模块**：`jpa-jar-src-parent/src/main/java` | **E2** |
+
+两个父类都是 `@MappedSuperclass`，各带一个普通列（`tenant_id` / `src_tenant_id`）与一个 `@Embedded`
+值对象（`SharedQty` / `SourceQty`，均在本模块之外的各自模块里自建，避免循环依赖）。
+期望列清单：E4 = `id`、`warehouse_id`、`tenant_id`、`base_qty`；E2 = `id`、`box_no`、`src_tenant_id`、`base_qty`
+（配 `component-path` 时嵌入列变 `qty_base_qty`）。
+
+两处依赖在本模块 pom 里都是 `provided`——**不会**传递给宿主，所以插件侧要自己挂：
+
+- **E4**：挂 `jpa-jar-model-lib-1.0.0.jar` + `jpa-jar-base-lib-1.0.0.jar`（两个 jar）；
+- **E2**：挂 `jpa-jar-model-lib-1.0.0.jar` + `jpa-jar-src-parent/src/main/java`（jar + 源码根）。
+
+宿主 `jpa-jar-model-demo` 因为 `@EntityScan("cn.song.jarlib.entity")` 会扫到这两个新实体，
+其 pom 里另补了两条 `runtime` 依赖，否则登记受管类型时父类加载不到
+（`NoClassDefFoundError: cn/song/jarlib/base/SharedWmsBase`）。走查 E4/E2 请用上面的挂法，
+别依赖宿主 pom 的传递关系。
+

@@ -16,6 +16,12 @@ import java.io.Serializable;
  * 字段（含 {@code @Embedded}）全部声明在父类。期望：父类字段也进列映射
  * （{@code tenant_id}、{@code qty_base_qty}），而不是只剩本类声明的两列。
  *
+ * <p>**UI-1203-02 补格**：父类现在有**两个** {@code @Embedded} 字段（{@code moveTool} + {@code qty}），
+ * 与报障原文的字段定义同形。期望列因此是
+ * {@code id} / {@code tenant_id} / {@code box_no} / {@code tool_no}（或 component-path 档的
+ * {@code move_tool_tool_no}）/ {@code qty_base_qty}（或 {@code base_qty}）/ {@code warehouse_id}——
+ * 两个嵌入对象的展开列**都要在** SELECT 全列里，缺任何一个即复现报障。
+ *
  * @author SongRenShuo
  */
 @Entity

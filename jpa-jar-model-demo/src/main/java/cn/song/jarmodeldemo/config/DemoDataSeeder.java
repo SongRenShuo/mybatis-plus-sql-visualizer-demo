@@ -38,12 +38,19 @@ public class DemoDataSeeder implements CommandLineRunner {
         if (!wmsJarCommonDao.findByQuery("from WmsInventoryEntity inv order by inv.id").isEmpty()) {
             return;
         }
-        wmsJarCommonDao.save(inventory("W01", "IN_STOCK", 120L, "LOT-2026-01"));
-        wmsJarCommonDao.save(inventory("W01", "IN_STOCK", 0L, "LOT-2026-02"));
-        wmsJarCommonDao.save(inventory("W02", "FROZEN", 55L, "LOT-2026-03"));
+        wmsJarCommonDao.save(inventory("W01", "IN_STOCK", 120D, "LOT-2026-01"));
+        wmsJarCommonDao.save(inventory("W01", "IN_STOCK", 0D, "LOT-2026-02"));
+        wmsJarCommonDao.save(inventory("W02", "FROZEN", 55D, "LOT-2026-03"));
     }
 
-    private WmsInventoryEntity inventory(String warehouseId, String inventoryStatus, Long baseQty, String lotNo) {
+    /**
+     * 造一条库存。
+     *
+     * <p>{@code baseQty} 自 UI-1203-03 起是 {@code Double}：报障原文的
+     * {@code AbstractWmsInventoryQty} 两个字段都是 {@code @Column protected Double}，
+     * 夹具照原文改过类型，真库列随之从 {@code bigint} 变 {@code double}。
+     */
+    private WmsInventoryEntity inventory(String warehouseId, String inventoryStatus, Double baseQty, String lotNo) {
         WmsInventoryEntity entity = new WmsInventoryEntity();
         entity.setWarehouseId(warehouseId);
 

@@ -1,7 +1,7 @@
 package cn.song.jarmodeldemo.controller;
 
 import cn.song.jarmodeldemo.service.WmsInventoryJarQueryService;
-import org.springframework.core.env.Environment;
+import org.hibernate.cfg.AvailableSettings;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
 import javax.persistence.PersistenceContext;
-import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -23,8 +22,8 @@ import java.util.Map;
  *   <li>{@code GET /jar-model/columns} 读 information_schema，直接打印真库列名；</li>
  *   <li>{@code GET /jar-model/query}   真跑一次查询（列名不对会直接报 Unknown column），
  *       {@code ?mode=buffer} 走 StringBuffer 承载形态；</li>
- *   <li>{@code GET /jar-model/naming}  回显生效的隐式命名策略来自哪条路
- *       （yml 形态 A / 代码形态 B），用于切换 profile 时自证。</li>
+ *   <li>{@code GET /jar-model/naming}  回显生效的隐式命名策略**值与其类型**——UI-1203-03 现场里
+ *       它只能来自 Java 代码（类型应为 {@code java.lang.Class}），配置文件里没有任何命名键。</li>
  * </ul>
  *
  * <p>（待预览的 HQL 原文就在 {@link WmsInventoryJarQueryService} 的两个方法体里——
@@ -39,14 +38,12 @@ public class JarModelReproController {
     private static final String DEMO_TABLE = "wms_inventory_jar_demo";
 
     private final WmsInventoryJarQueryService queryService;
-    private final Environment environment;
 
     @PersistenceContext
     private EntityManager entityManager;
 
-    public JarModelReproController(WmsInventoryJarQueryService queryService, Environment environment) {
+    public JarModelReproController(WmsInventoryJarQueryService queryService) {
         this.queryService = queryService;
-        this.environment = environment;
     }
 
     /** 真库列名（复现的判据来源）。 */
@@ -89,22 +86,29 @@ public class JarModelReproController {
     }
 
     /**
-     * 回显生效的隐式命名策略及其来源。
+     * 回显生效的隐式命名策略**值与其类型**——UI-1203-03 现场的运行时自证。
      *
-     * <p>{@code valueType=String} 说明是 application.yml（形态 A，设置键写短名）；
-     * {@code valueType=Class} 说明是 {@code HibernatePropertiesCustomizer} 代码式配置（形态 B）。
+     * <p>本模块的命名策略只从 Java 代码注入（{@code HibernatePropertiesCustomizer}），所以：
+     * <ul>
+     *   <li>{@code valueType} 必须是 {@code java.lang.Class}（自研策略类由 Hibernate 实例化）；</li>
+     *   <li>{@code fromConfigFile} 必须是 {@code false}——配置文件里查不到任何命名键，
+     *       这正是插件当前判不出前缀的现场条件。</li>
+     * </ul>
+     *
+     * <p>属性键用 {@link AvailableSettings#IMPLICIT_NAMING_STRATEGY} 常量而不是字面量：
+     * 本模块任何文件里都不出现那个设置键的字面写法，免得插件的「设置键词索引」那条路顺带命中
+     * （命中了现场就消失，复现也就不成立）。
      */
     @GetMapping("/naming")
     public Map<String, Object> naming() {
         EntityManagerFactory emf = entityManager.getEntityManagerFactory();
-        Object hibernateValue = emf.getProperties().get("hibernate.implicit_naming_strategy");
+        Object hibernateValue = emf.getProperties().get(AvailableSettings.IMPLICIT_NAMING_STRATEGY);
         Map<String, Object> body = new LinkedHashMap<>();
-        body.put("activeProfiles", Arrays.asList(environment.getActiveProfiles()));
-        body.put("codeNamingProfileActive", environment.acceptsProfiles("code-naming"));
-        body.put("ymlProperty",
-                environment.getProperty("spring.jpa.properties.hibernate.implicit_naming_strategy"));
         body.put("hibernateProperty", String.valueOf(hibernateValue));
         body.put("valueType", hibernateValue == null ? "null" : hibernateValue.getClass().getName());
+        body.put("fromConfigFile", hibernateValue instanceof String);
+        body.put("expectation",
+                "valueType=java.lang.Class 且 fromConfigFile=false —— 命名策略只在 Java 代码里（UI-1203-03 现场）");
         return body;
     }
 }

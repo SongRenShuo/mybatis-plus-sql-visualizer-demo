@@ -19,34 +19,42 @@
 | 嵌入层级 | 一层（`qty.baseQty`） | 一层 + **二层嵌套**（`itemKey.lotInfo.receivedDate`） |
 | 命名约定读得到吗 | 实体所在模块 = 本模块，配置可读 | 模块根不可知，只能退到**工程级信号** |
 
-所以本模块是插件「实体来自 JAR 时退到工程级信号判命名约定」那条退路的验收宿主。三条工程级信号
-本模块都真实存在：
+所以本模块是插件「实体来自 JAR 时退到工程级信号判命名约定」那条退路的验收宿主。
 
-1. `application.yml` 里的设置键 `spring.jpa.properties.hibernate.implicit_naming_strategy`（**当前生效**）；
-2. 同一设置键的 Java 代码式配置形态（`config/CodeBasedNamingStrategyConfig`，profile 切换）；
-3. Java 源码里出现类名 `ImplicitNamingStrategyComponentPathImpl`（就在上面那个 config 类里，
-   无论 profile 是否激活，类名都在源码中）。
+## UI-1203-03/05：命名策略**只**注入在 Java 代码里（本轮改造，现场变了）
 
-触发缺陷的三个条件与本模块的对应：
+本模块原先靠 `application.yml` 里的 `spring.jpa.properties.hibernate.implicit_naming_strategy`
+（短名 `component-path`）生效。**UI-1203-03 起这条配置已整体删除**，改为与客户工程同形的注入方式：
 
-1. 实体用 `@Embedded` 引嵌入对象（`qty` / `sku` / `itemKey`）；
-2. 嵌入类内部字段**没有** `@Column` / `@AttributeOverride`（列名只能由策略推得）；
-3. 工程的隐式命名策略是 `component-path`（Hibernate 官方注册短名，指向
-   `ImplicitNamingStrategyComponentPathImpl`；Hibernate 4 的 `DefaultComponentSafeNamingStrategy`
-   是其前身，语义一致）。
+| 项 | 现状 |
+|---|---|
+| 生效来源 | `config/ComponentPathNamingConfig`（`HibernatePropertiesCustomizer` + `AvailableSettings.IMPLICIT_NAMING_STRATEGY`，纯 Java 代码） |
+| 策略实现 | `config/ComponentPathNamingStrategy`（`extends ImplicitNamingStrategyJpaCompliantImpl`，自研组件路径语义） |
+| `application*.yml` | **一个字都没有**（连注释里也不写；设置键、策略类名、组件路径关键字全都不许出现） |
+| 为什么这样 | 客户现场就是这样：配置式信号（yml/bootstrap/persistence.xml）与「内置策略类名」信号**都判不出**，插件落回无前缀 ⇒ 复现报障 |
 
-## 两份命名配置，当前哪条生效、怎么切
+自查（两条都必须 0 命中）：
 
-两条路**同一模块内只能生效一条**，默认生效的是形态 A（yml）。
+```bash
+grep -rin "naming"    jpa-jar-model-demo/src/main/resources/
+grep -rin "implicit"  jpa-jar-model-demo/src/main/resources/
+```
 
-| 形态 | 落点 | 默认 | 怎么切过去 |
-|---|---|---|---|
-| A：设置键写短名 | `src/main/resources/application.yml` → `spring.jpa.properties.hibernate.implicit_naming_strategy: component-path` | **生效** | — |
-| B：Java 代码式 | `src/main/java/cn/song/jarmodeldemo/config/CodeBasedNamingStrategyConfig.java`（`@Profile("code-naming")` + `HibernatePropertiesCustomizer`，`props.put(..., ImplicitNamingStrategyComponentPathImpl.class)`） | 不装配 | ① 把 yml 里那行注释掉；② 启动加 `--spring.profiles.active=code-naming` |
+运行期自证：`GET /jar-model/naming` → `valueType` 应为 `java.lang.Class`、
+`fromConfigFile` 应为 `false`（说明策略来自代码而非配置文件）。
 
-切换时**务必两步都做**：`HibernatePropertiesCustomizer` 在 yml 属性之后应用、会覆盖同名键，
-两条同时在场时行为虽然等价（同一个实现类），但「哪条生效」就不可判读了，别留下这种状态。
-`GET /jar-model/naming` 会回显生效值来自哪条（见验收清单第 3 条）。
+### 夹具形态同轮改造（`jpa-jar-model-lib`）
+
+| 类 | 形态 |
+|---|---|
+| `AbstractWmsMoveTool` / `AbstractWmsInventoryQty` | **新增** `@MappedSuperclass` 组件父类：`palletNo`/`boxNo`、`packQty`/`baseQty`，`@Column` 全无 `name` |
+| `WmsMoveTool` / `WmsInventoryQty` | 改成**空壳** `@Embeddable`（自身 0 字段，只 extends 父类） |
+| `AbstractWmsInventory` | 加 `@Access(AccessType.FIELD)`；字段改 `protected` |
+| `WmsInventoryDerivedEntity` | 覆写 `getMoveTool()`/`getQty()` 成**含懒初始化逻辑**的 getter（报障原文） |
+| `WmsInventory` | 覆写 `getQty()`（真字段在父类）+ 一个**没有字段的** `getMoveTool()`（getter 陷阱：按 getter 收列会凭空多出 `box_no`/`pallet_no`） |
+
+预览入口：`service/WmsInventoryShellEmbeddedQueryService#findByBoxAndQty`
+（HQL 与报障原文逐字同形；实体名沿用本模块既有约定，由 `WmsInventoryDerivedEntity` 承载）。
 
 ## 跑起来
 
@@ -59,9 +67,11 @@ D:/HuanJing/Maven/maven-mvnd-1.0.3/bin/mvnd.cmd -pl jpa-jar-model-demo package -
 
 # 3) 启动（需要本机 MySQL localhost:3306，ddl-auto=update 会自动建表/补列）
 java -jar jpa-jar-model-demo/target/jpa-jar-model-demo-1.0.0.jar
-#    切到代码式配置形态 B：
-java -jar jpa-jar-model-demo/target/jpa-jar-model-demo-1.0.0.jar --spring.profiles.active=code-naming
 ```
+
+> 命名策略自 UI-1203-03 起**只有代码一条路**（`config/ComponentPathNamingConfig`），
+> 不再有 profile 切换：`--spring.profiles.active=code-naming` 这个开关随
+> `CodeBasedNamingStrategyConfig` 一起删掉了。
 
 ## 验收清单
 
@@ -71,9 +81,10 @@ java -jar jpa-jar-model-demo/target/jpa-jar-model-demo-1.0.0.jar --spring.profil
 2. `GET http://localhost:8088/jar-model/query` → 返回 1 行（W01/IN_STOCK，`baseQty=120`）；
    seed 里 `baseQty=0` 那条被 HQL 的 `inv.qty.baseQty > 0` 过滤掉，符合预期。
    `?mode=buffer` 走 StringBuffer 承载形态，结果同上。
-3. `GET http://localhost:8088/jar-model/naming` → 回显命名策略来源：
-   - 形态 A 生效：`valueType = java.lang.String`（值来自 yml 的短名）；
-   - 形态 B 生效：`valueType = java.lang.Class`（值来自 `HibernatePropertiesCustomizer`）。
+3. `GET http://localhost:8088/jar-model/naming` → 回显命名策略值与来源：
+   - `valueType` = `java.lang.Class`（自研策略类由 Hibernate 实例化）；
+   - `fromConfigFile` = `false`（值不是配置文件里的字符串 ⇒ 命名配置只在 Java 代码里）。
+   若 `valueType` 变成 `java.lang.String`，说明有人把命名键写回了配置文件——UI-1203-03 现场就没了。
 4. **插件侧**：在 IDE 里打开本模块工程，`WmsInventoryJarQueryService` 两个方法里的
    `wmsJarCommonDao.findByQueryMaxNum(...)` 调用**各应亮 1 枚预览图标**：
    - `findAvailableJarInventory`——拼接变量（`String hql = "…" + "…"`）；
@@ -101,7 +112,12 @@ java -jar jpa-jar-model-demo/target/jpa-jar-model-demo-1.0.0.jar --spring.profil
 `lotInfo`（即路径退成两段 `lotInfo.receivedDate`）即可；本模块按任务书的结构描述实现（三个
 `@Embedded` 名为 `qty` / `sku` / `itemKey`，`WmsItemKey` 内含静态嵌套 `LotInfo`），未做该改动。
 
-## 已实测（2026-10-16）
+## 已实测（2026-10-16；**UI-1203-03 之前**的读数）
+
+> 下面这一段是 UI-1203-02 时期的实测记录，形态 A/B 之分随 yml 命名键一起作废了
+> （UI-1203-03 起命名策略只在代码里）。列名结论仍然有效，`qty` 那一列自 UI-1203-03 起
+> 变成两列 `qty_base_qty` + `qty_pack_qty`、类型从 `bigint` 变 `double`
+> （字段上移到 `AbstractWmsInventoryQty`，照报障原文是 `Double`）。
 
 构建：
 

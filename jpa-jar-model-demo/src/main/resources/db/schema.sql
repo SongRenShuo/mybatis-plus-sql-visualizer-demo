@@ -19,7 +19,8 @@ CREATE TABLE `wms_inventory_jar_demo`
 (
     `id`                             bigint(20)  NOT NULL AUTO_INCREMENT COMMENT '主键',
     `warehouse_id`                   varchar(32) DEFAULT NULL COMMENT '仓库ID（普通列，对照组）',
-    `qty_base_qty`                   bigint(20)  DEFAULT NULL COMMENT '基础数量（@Embedded qty.baseQty）',
+    `qty_base_qty`                   double      DEFAULT NULL COMMENT '基础数量（@Embedded qty.baseQty，字段在 AbstractWmsInventoryQty）',
+    `qty_pack_qty`                   double      DEFAULT NULL COMMENT '箱装数量（@Embedded qty.packQty，UI-1203-03 新增字段）',
     `sku_inventory_status`           varchar(255) DEFAULT NULL COMMENT '库存状态（@Embedded sku.inventoryStatus）',
     `item_key_lot_info_received_date` datetime(6) DEFAULT NULL COMMENT '收货时间（@Embedded itemKey.lotInfo.receivedDate，二层嵌套）',
     PRIMARY KEY (`id`)

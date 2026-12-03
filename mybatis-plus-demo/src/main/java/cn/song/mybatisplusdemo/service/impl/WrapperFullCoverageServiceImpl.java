@@ -28,6 +28,18 @@ public class WrapperFullCoverageServiceImpl implements WrapperFullCoverageServic
 
     /**
      * like 族补全：likeLeft（%前缀）/ notLike / notLikeLeft / notLikeRight
+     *
+     * <p>静态预览产物（MySQL，光标落在链上；2026-12-03 修复「运行期参数被误报为未能还原」后）：
+     * <pre>
+     * SELECT * FROM `user`
+     * WHERE username LIKE ?
+     *     AND email NOT LIKE '%test%'
+     *     AND password NOT LIKE '123%'
+     *     AND remark NOT LIKE '%tmp'
+     * </pre>
+     * 参数区只有一行 {@code #keyword}（likeLeft 的 {@code %} 在键入取值时按左侧回填成 {@code '%值'}；
+     * 留空则保持 {@code ?}）。修复前尾部会多出 {@code -- 未能还原的原因 / -- [wrapper.param_value]}，
+     * 把「参数待填」误报成解析降级。
      */
     @Override
     public List<User> listByLikeFamily(String keyword) {

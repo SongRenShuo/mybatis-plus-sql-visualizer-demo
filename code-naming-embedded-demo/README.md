@@ -66,3 +66,61 @@ WHERE inv.move_tool_pallet_no = ?
 cd code-naming-embedded-demo
 mvn -q -o compile     # 依赖已在 ~/.m2（spring-boot 2.6.3 系）
 ```
+
+## 空壳父链夹具（T-EmbeddedShellParentUnresolved 验收）
+
+新包 `cn.song.codenaming.shellparent`，与上面 `entity` / `config` 那份语料**完全隔离**（一个字符都没改）：
+
+| 类 | 角色 | 关键点 |
+|---|---|---|
+| `AbstractWmsMoveTool` | `@MappedSuperclass` | 字段 `boxNo` / `palletNo`，均 `@Column` 无 name |
+| `AbstractWmsInventoryQty` | `@MappedSuperclass` | 字段 `baseQty` / `packQty`，均 `@Column` 无 name |
+| `WmsMoveToolShell` | `@Embeddable` **空壳** | `extends AbstractWmsMoveTool`，零字段 |
+| `WmsInventoryQtyShell` | `@Embeddable` **空壳** | `extends AbstractWmsInventoryQty`，零字段 |
+| `WmsInventoryShell` | `@Entity` `@Table(name = "WMS_INVENTORY_SHELL")` | `@Id Long id`、`@Column Long warehouseId`、两个 `@Embedded`（`moveTool` / `qty`） |
+| `WmsShellQueryService` | 预览入口 | `findInvByBoxNo(String boxNo, Long warehouseId)`，`commonDao.findByQuery(hql, names, values)` |
+
+**这套夹具验什么**：报障原文形态是「`@Embeddable` 是**零字段空壳**、真正的字段全挂在它的
+`@MappedSuperclass` 父类上」。此时嵌入列能不能展平，取决于插件能不能顺着空壳类的 `extends`
+链把父类字段取回来。父链一旦断（父类源码不在工程、或所在依赖不在模块 classpath），整组展开列
+会静默退化成一列同名占位（`moveTool` → `move_tool`）——SQL 拿去执行就是「列不存在」或漏数据。
+本夹具就是把这个**展平 vs 断链**的可见性差异钉成两档可复现的读数。
+
+`WmsShellQueryService` 的 HQL 是报障原文那两条嵌入路径条件：
+
+```java
+"FROM WmsInventoryShell inv WHERE inv.moveTool.boxNo = :boxNo " +
+        "AND inv.qty.baseQty > 0 AND inv.warehouseId = :warehouseId"
+```
+
+### 两档读数
+
+本工程的命名档是 **component-path**（`CodeNamingConfig` 里 `ImplicitNamingStrategyComponentPathImpl`），
+所以嵌入列**带嵌入段前缀**——这一条在两档里都不变。
+
+**第 1 档：父类在场** → SELECT 6 列，**无横幅**：
+
+```sql
+id, warehouse_id, move_tool_box_no, move_tool_pallet_no, qty_base_qty, qty_pack_qty
+```
+
+**第 2 档：父链断** —— 把 `AbstractWmsMoveTool.java` 与 `AbstractWmsInventoryQty.java`
+改名成 `.bak`（例如 `mv AbstractWmsMoveTool.java AbstractWmsMoveTool.java.bak`），重新预览
+→ SELECT **4 列**，并冒 ⚠ 横幅：
+
+```sql
+id, warehouse_id, move_tool, qty
+```
+
+⚠ 横幅里应能读到：**点名两个父类** `AbstractWmsMoveTool` / `AbstractWmsInventoryQty`（「父类 X 不可解析，
+父类上的字段拿不到」），以及**两条「列名存疑」**（`inv.moveTool.boxNo`、`inv.qty.baseQty` 各一条，
+说明嵌入列元数据缺失、已按命名档 NONE 渲染、执行前请核对真实列名）。WHERE 条件不会消失。
+
+> **改名后记得改回来**：`.bak` 留着会让本模块长期停在断链档，第 1 档读数就再也复现不出来
+> （`mv AbstractWmsMoveTool.java.bak AbstractWmsMoveTool.java`，两个文件都要还原，再 `mvn -q -o compile` 一次）。
+
+### 与插件仓定向用例的关系
+
+这套夹具与插件仓 `src/test/kotlin/.../psi/jpa/EmbeddedShellParentTest.kt` 的夹具**同构**
+（同样的空壳 + 父类 + `moveTool.boxNo` / `qty.baseQty` 两条条件），区别是那边在运行时把 Java
+源码字符串写进临时源根——**IDE 里看不到**；本模块是真实落盘源码，用户能直接打开、改、看着面板变化。

@@ -1,8 +1,10 @@
 package cn.song.kotlindemo.scenario
 
+// HQL 里用完整类名是为消歧：本 IDEA 项目内有两个同名 WmsInventory（cn.song.codenaming.entity / cn.song.jarlib.entity）。
+
 class DaoQueryUse {
     fun load(commonDao: ProbeDao): List<Any> {
-        return commonDao.findByQuery("FROM WmsInventory w WHERE w.boxNo = :boxNo")
+        return commonDao.findByQuery("FROM cn.song.jarlib.entity.WmsInventory w WHERE w.boxNo = :boxNo")
     }
 }
 

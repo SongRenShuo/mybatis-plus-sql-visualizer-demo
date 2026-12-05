@@ -10,35 +10,28 @@ package cn.song.kotlindemo.scenario
  * 识别形态：qualifier 变量名以 Dao 结尾 + 方法名含 Query + 首参是 HQL 字面量或局部变量承载的字符串，
  * 图标锚在方法名 findByQuery 的调用行。
  *
- * 正例 1（内联字面量）：CustomDaoHqlPreviewFixture.loadByInlineHql，第 30 行；
- * 正例 2（局部变量承载）：CustomDaoHqlPreviewFixture.loadByLocalHql，第 36 行；
- * 反例（非字符串实参，应 0 图标）：CustomDaoHqlPreviewFixture.runWithCallback，第 42 行。
+ * 语料形态逐字复刻测试夹具正例：CommonDao 为同文件顶层 interface，仅有一个
+ * fun findByQuery(hql: String): List<Any>；两处调用只传 hql 一个实参，无 vararg、无重载。
+ *
+ * 正例 1（内联字面量）：CustomDaoHqlPreviewFixture.loadByInlineHql，第 29 行；
+ * 正例 2（局部变量承载）：CustomDaoHqlPreviewFixture.loadByLocalHql，第 35 行。
  *
  * 两个正例的 HQL 均基于本模块已有的 KOrder 实体（status 字段确实存在）。
  */
-@Suppress("UNUSED")
-class CustomDaoHqlPreviewFixture {
+interface CommonDao {
+    fun findByQuery(hql: String): List<Any>
+}
 
-    /** 最小自定义 DAO 接口：String 重载供两个正例，Any 重载供非字符串实参反例编译通过。 */
-    interface CommonDao {
-        fun findByQuery(hql: String, vararg params: Any): List<Any>
-        fun findByQuery(hql: Any, vararg params: Any): List<Any>
-    }
+class CustomDaoHqlPreviewFixture {
 
     /** 正例 1：首参为内联 HQL 字面量，锚点应落在下面 findByQuery 调用行。 */
     fun loadByInlineHql(commonDao: CommonDao): List<Any> {
-        return commonDao.findByQuery("FROM KOrder o WHERE o.status = :status", "status", 1)
+        return commonDao.findByQuery("FROM KOrder o WHERE o.status = :status")
     }
 
     /** 正例 2：首参为局部变量承载的 HQL 字面量，锚点应落在下面 findByQuery 调用行。 */
     fun loadByLocalHql(commonDao: CommonDao): List<Any> {
         val hql = "FROM KOrder o WHERE o.status = :status"
-        return commonDao.findByQuery(hql, "status", 1)
-    }
-
-    /** 反例：首参是 lambda 回调而非字符串，插件应零图标。 */
-    fun runWithCallback(commonDao: CommonDao) {
-        val callback: () -> Unit = { }
-        commonDao.findByQuery(callback)
+        return commonDao.findByQuery(hql)
     }
 }

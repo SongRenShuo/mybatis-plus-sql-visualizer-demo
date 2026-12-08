@@ -29,6 +29,8 @@ import java.util.Map;
  * {@code docs/复现用例/20261208-T-JdbcNonSqlLiteral-内部封装命令派发被误标SQL-复现用例.md}）：
  * <ul>
  *   <li>{@link #handle} 里两行 {@code execute("命令名", …)} → <b>零图标</b>；</li>
+ *   <li>{@link #handle} 的<b>方法定义行</b>（方法名行）→ <b>零图标</b>（方法体内只有命令名派发时，
+ *       方法定义行入口 T-DaoSql-04 同样让位；这个方法名行是 2026-12-08 验收时发现的漏修点）；</li>
  *   <li>{@link #sqlPositiveControl} / {@link #sqlQueryPositiveControl} 的真 SQL 字面量 → 各 1 枚图标；</li>
  *   <li>{@link #concatPositiveControl}（拼接形态）→ 1 枚图标（非字面量走原乐观口径）。</li>
  * </ul>

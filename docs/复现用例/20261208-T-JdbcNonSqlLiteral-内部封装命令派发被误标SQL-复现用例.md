@@ -20,9 +20,9 @@ execute("pushProcess", update);                     // ← 同样出现
 
 | 文件 | 位置 | 内容 |
 |---|---|---|
-| `mybatis-plus-demo/src/main/java/cn/song/mybatisplusdemo/repro/CommandDispatchRepro.java` | L46-L56 | 现场同构入口 `handle(model, history, complete, removed)`：`process(...)` → `if (!removed.isEmpty()) execute("deleteTasks", identity(model));` → `execute("pushProcess", update);` |
-| 同上 | L93-L95 | 内部命令派发 `private Object execute(String operation, Object payload)`（方法名撞 JDBC 白名单，首参是命令名、不是 SQL） |
-| 同上 | L63-L85 | 三条对照：`dbHelper.update("DELETE FROM user WHERE id = :id", …)`、`dbHelper.queryForList("SELECT … FROM user …")`、拼接形态 `String sql = "SELECT id, " + column + " FROM user …"` |
+| `mybatis-plus-demo/src/main/java/cn/song/mybatisplusdemo/repro/CommandDispatchRepro.java` | L56-L66 | 现场同构入口 `handle(model, history, complete, removed)`：`process(...)` → `if (!removed.isEmpty()) execute("deleteTasks", identity(model));` → `execute("pushProcess", update);` |
+| 同上 | L96-L98 | 内部命令派发 `private Object execute(String operation, Object payload)`（方法名撞 JDBC 白名单，首参是命令名、不是 SQL） |
+| 同上 | L71-L89 | 三条对照：`dbHelper.update("DELETE FROM user WHERE id = :id", …)`、`dbHelper.queryForList("SELECT … FROM user …")`、拼接形态 `String sql = "SELECT id, " + column + " FROM user …"` |
 
 两处刻意形态，别顺手改：命令名 `deleteTasks` 必须带 `delete` 前缀（点击期关键字误命中的触发条件），
 内部方法必须叫 `execute`（JDBC 模板方法名白名单成员）。

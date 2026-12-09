@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE sqlMapConfig PUBLIC "-//iBATIS.com//DTD SQL Map Config 2.0//EN"
+  "http://ibatis.apache.org/dtd/sql-map-config-2.dtd">
+<!--
+  iBatis 2.x 的配置入口（注意不是 MyBatis 3 的 mybatis-config.xml）。
+
+  本模块是**纯语料**：这份配置不会被任何代码解析，也不需要能真正 buildSqlMapClient
+  （模块零第三方依赖，没有 iBatis jar）。它存在的意义是让工程看起来像真的 iBatis 工程——
+  插件按「根元素 sqlMapConfig + iBatis 2.0 DTD」就能认出这是 iBatis 配置，
+  并由下面的 <sqlMap resource> 串到语句文件。
+
+  形态要点：
+  - useStatementNamespaces="true"：语句 id 带 namespace 前缀，运行期全名 =
+    cQOpGuideModelByName@basemng.qOpGuideModelByName。该开关默认 false，本语料显式打开
+    **只为表达「Java 侧那个字符串是完整语句名」**，不参与渲染。
+  - 没有 datasource / transactionManager：本模块不连库，写了反而会让人以为要跑起来。
+  - 语句映射只有 OpGuideModel.xml 一份。
+-->
+<sqlMapConfig>
+  <settings useStatementNamespaces="true"
+            cacheModelsEnabled="false"
+            lazyLoadingEnabled="false"
+            enhancementEnabled="false"
+            statementCachingEnabled="false"
+            defaultStatementTimeout="30"/>
+
+  <!-- 唯一一份语句映射：namespace 段带 @，见文件内注释 -->
+  <sqlMap resource="sqlmap/OpGuideModel.xml"/>
+</sqlMapConfig>

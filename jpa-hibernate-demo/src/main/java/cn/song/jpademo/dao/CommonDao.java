@@ -46,6 +46,21 @@ public interface CommonDao {
     int execute(String hql, Object... params);
 
     /**
+     * 查询列表（名字数组 + 值数组双数组传参）。
+     *
+     * 用户现场形态 `commonDao.findByQuery(hql, new String[]{...}, new Object[]{...})`
+     * （T-HqlParamPassthrough 复现用例配套，见 {@code WmsBookingLookupSupport#oneOrThrow}）。
+     * 与变长参数重载 `findByQuery(String, Object...)` 不冲突：定长重载在重载解析第一阶段即命中。
+     *
+     * @param hql         HQL 查询语句
+     * @param paramNames  参数名数组
+     * @param paramValues 参数值数组（与 paramNames 按索引一一对应）
+     * @param <T>         行类型
+     * @return 结果列表
+     */
+    <T> List<T> findByQuery(String hql, String[] paramNames, Object[] paramValues);
+
+    /**
      * 命名参数查询（名字数组 + 值数组，HibernateTemplate.findByNamedParam 风格）。
      *
      * @param hql        HQL 查询语句

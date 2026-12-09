@@ -117,6 +117,24 @@ public class CommonDaoHibernateImpl extends HibernateDaoSupport implements Commo
     }
 
     /**
+     * 查询列表（名字数组 + 值数组双数组传参）：直接委托 HibernateTemplate.findByNamedParam。
+     *
+     * 与 {@link #findByQuery(String, Object...)} 并存，供 T-HqlParamPassthrough 复现用例的
+     * `commonDao.findByQuery(hql, names, values)` 形态编译通过。
+     *
+     * @param hql         HQL 查询语句
+     * @param paramNames  参数名数组
+     * @param paramValues 参数值数组
+     * @param <T>         行类型
+     * @return 结果列表
+     */
+    @Override
+    @SuppressWarnings("unchecked")
+    public <T> List<T> findByQuery(String hql, String[] paramNames, Object[] paramValues) {
+        return (List<T>) getHibernateTemplate().findByNamedParam(hql, paramNames, paramValues);
+    }
+
+    /**
      * UPDATE/DELETE 执行：HibernateTemplate.execute + createQuery.executeUpdate。
      *
      * @param hql    UPDATE/DELETE HQL

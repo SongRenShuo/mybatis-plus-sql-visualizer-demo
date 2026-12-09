@@ -74,7 +74,7 @@ Java 侧字面量与 XML 的 `namespace` / `id` **逐字符一致**（含 `@base
 | 项 | 预期 |
 |---|---|
 | 图标位置 | `R2954AoImp.java` 第 36 行**行首 gutter**（与定义处、XML 语句行同一枚图标，垂直居中） |
-| hover tooltip | `预览该调用处所达语句 cQOpGuideModelByName@basemng.qOpGuideModelByName` |
+| hover tooltip | `SQL Visualizer：预览该调用处所达语句 cQOpGuideModelByName@basemng.qOpGuideModelByName 的 SQL`（与插件 `MpSqlVisualizerBundle_zh.properties` 的 `gutter.callSitePreview.tooltip` 逐字一致；真机实测 2026-12-09 确认） |
 | 点击后弹出的预览 | SQL：`SELECT MODEL_NAME, MODEL_DESC, MODEL_CODE FROM bs_OpGuideModel_bict WHERE MODEL_NAME = ?` |
 | 参数行 | `#MODEL_NAME`（无值；调用点传的是变量 `uInQModel`，运行期才有值） |
 

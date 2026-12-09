@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+<!--
+  iBatis 2.x 语句映射文件（插件「调用处预览」验收语料的语句端）。
+
+  形态要点：
+  - 根元素 sqlMap（不是 MyBatis 3 的 mapper）+ iBatis 2.0 DTD：插件的 iBatis 识别器按
+    「根元素 / DTD / classpath 三选二」判定，本模块没有 iBatis jar，前两条命中即可。
+  - namespace 里带 @（`cQOpGuideModelByName@basemng`）：现场命名风格照抄，**不是笔误**。
+  - 语句 id 与 Java 侧字面量逐字符一致：
+    Java  = R2954Entity#qryOpGuideModelByName 里的 "cQOpGuideModelByName@basemng.qOpGuideModelByName"
+            （iBatis 运行期语句全名为 namespace + "." + id）
+  - 占位符是 iBatis 2 的 #x#，不是 MyBatis 3 的 #{x}。渲染成 SQL 时替换为 ?，参数名为 MODEL_NAME。
+  - resultClass 用 java.util.HashMap：现场就是查 Map 出来直接往上塞，没有实体类承接。
+
+  纯静态语料：本模块不连库、不解析这份配置（零第三方依赖），它只需要是合法 XML 且
+  namespace/id 对得上。要跑真渲染请去同仓的 ibatis2-demo。
+-->
+<sqlMap namespace="cQOpGuideModelByName@basemng">
+
+  <!-- 按模型名查操作指引模型。验收时点开调用行的预览图标，渲染结果应为：
+       SELECT MODEL_NAME, MODEL_DESC, MODEL_CODE FROM bs_OpGuideModel_bict WHERE MODEL_NAME = ? -->
+  <select id="qOpGuideModelByName" parameterClass="Map" resultClass="java.util.HashMap">
+    SELECT MODEL_NAME, MODEL_DESC, MODEL_CODE FROM bs_OpGuideModel_bict WHERE MODEL_NAME=#MODEL_NAME#
+  </select>
+</sqlMap>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>cn.song</groupId>
+  <artifactId>ibatis-callsite-demo</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+  <name>ibatis-callsite-demo</name>
+  <description>「调用处（上一层）预览 SQL 图标」的验收语料：无注解实体 + 历史屎山写法，零第三方依赖</description>
+
+  <!-- 形态要点（刻意设计，别「修好」它）：
+       - 零第三方依赖：不引 iBatis / Spring / MyBatis，连 iBatis jar 都没有。
+         XML 只作静态语料（插件按 DTD publicId/systemId + 根元素识别 iBatis，不需要 classpath 上有 SqlMapClient）；
+       - 实体类**一个注解都不写**（现场就是无注解 + 类名不可推断，见 README）；
+       - 与 ibatis2-demo 不同，本模块不连库、不解析配置、没有 main——它的验收面是 IDE 里的 gutter 图标，
+         不是运行输出。所以这里只需要能编译（javac 门禁），不需要能跑。
+       - 无 <parent>：本仓聚合 POM 不构成父子继承（见根 pom 的注释），故坐标自给自足。 -->
+  <properties>
+    <maven.compiler.source>8</maven.compiler.source>
+    <maven.compiler.target>8</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.11.0</version>
+        <configuration>
+          <source>8</source>
+          <target>8</target>
+          <encoding>UTF-8</encoding>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

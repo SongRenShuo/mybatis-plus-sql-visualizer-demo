@@ -39,6 +39,7 @@ R2954AoImp#sOpGuideQry(Map)
 | `src/main/java/com/demo/callsite/R2954AoImp.java` | 调用方；**验收锚点**在 `sOpGuideQry(Map)` 里的 `Map<String, Object> uOutQModel = r2954Entity.qryOpGuideModelByName(uInQModel);` |
 | `src/main/resources/sqlmap/OpGuideModel.xml` | 语句端：`<sqlMap namespace="cQOpGuideModelByName@basemng">` + `<select id="qOpGuideModelByName">` |
 | `src/main/resources/sqlmap-config.xml` | iBatis 2 风格配置入口（`useStatementNamespaces="true"` + 一行 `<sqlMap resource>`）；纯语料，不会被解析 |
+| `src/main/java/com/demo/callsite/BigCaller.java` | **性能复测语料**：单方法 800 个 `r2954Entity.qryOpGuideModelByName(in)` 调用点，专门用来读插件的 `[gutter-perf]` 行（见文末「性能复测」） |
 
 Java 侧字面量与 XML 的 `namespace` / `id` **逐字符一致**（含 `@basemng`）：`cQOpGuideModelByName@basemng` + `.` + `qOpGuideModelByName`。
 
@@ -127,3 +128,21 @@ grep -nF '@' src/main/java/com/demo/callsite/R2954Entity.java
 
 注意第 3 步的拼法就是 iBatis 运行期全名（`namespace + "." + id`），它必须与
 `R2954Entity` 里那个字符串字面量**逐字符**相同，含 `@`。
+
+## 性能复测（大文件耗时）
+
+`BigCaller.java` 是**固定**的大文件语料（800 调用点 / 1 个 callee）。插件的调用处 provider 只在
+**候选 ≥ 50 或单趟 ≥ 10ms** 时打一行日志，所以打开这个文件就能直接读耗时，不用临时造文件：
+
+```
+INFO - ...IbatisCallSitePreviewLineMarkerProvider - [gutter-perf] call-site pass: file=BigCaller.java candidates=769 markers=769 elapsed=8ms
+```
+
+跑法：
+
+1. 沙盒启动 `./gradlew runIde --args="<本模块路径> <本模块>/src/main/java/com/demo/callsite/BigCaller.java"`（带上文件参数会直接打开它）；
+2. `idea.log` 里应出现两趟：`candidates=31 …`（可见区）+ `candidates=769 …`（全文件），合计 **800** 与文件内调用数一致；
+3. 随便改一个字触发重算，再读一行 `elapsed=` —— 那是**暖态稳态**读数。
+
+参考读数（2026-12-10，IU-2024.3.7.1，本机）：首开 159ms / 100ms（冷 JVM/冷索引），暖态 **8ms**。
+判据：稳态 ≤ 30ms 且 `markers=800`、无 `slow operations` / `Plugin … is causing slow` 告警。

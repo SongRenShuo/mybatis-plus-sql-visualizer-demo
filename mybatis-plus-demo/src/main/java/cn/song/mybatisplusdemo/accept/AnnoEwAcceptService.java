@@ -28,4 +28,17 @@ public class AnnoEwAcceptService {
         qw.eq("status", 1);
         mapper.selectByAnnotationEw(qw);
     }
+
+    /**
+     * D325 补充：Mapper 侧 `@Param(Constants.WRAPPER)`（常量引用）形态。
+     *
+     * <p>预览锚点仍是这里的 {@code qw}；产物应与 {@link #preview} 逐字相同——
+     * 若判定层把 @Param 当文本取，会退回形参名 qw 而与占位 ew 对不上，产物退化成实体全列。</p>
+     */
+    public void previewWithConstantParam(String orderNo) {
+        QueryWrapper<Order> qw = new QueryWrapper<>();
+        qw.eq(orderNo != null && !orderNo.isEmpty(), "order_no", orderNo);
+        qw.eq("status", 1);
+        mapper.selectByAnnotationEwConstParam(qw);
+    }
 }

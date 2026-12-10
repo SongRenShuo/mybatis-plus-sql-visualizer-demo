@@ -12,7 +12,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
  */
 @EnableScheduling
 @SpringBootApplication
-@MapperScan("cn.song.mybatisplusdemo.mapper")
+@MapperScan({"cn.song.mybatisplusdemo.mapper", "cn.song.mybatisplusdemo.accept"})
 public class MybatisPlusDemoApplication {
 
     public static void main(String[] args) {

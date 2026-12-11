@@ -1,4 +1,4 @@
-package probe;
+package cn.song.mpsvwalk;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;

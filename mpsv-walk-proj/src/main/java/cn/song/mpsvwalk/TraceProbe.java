@@ -1,4 +1,4 @@
-package probe;
+package cn.song.mpsvwalk;
 
 /**
  * 方法追踪真机走查夹具：嵌套类 + 常驻 main。
@@ -9,8 +9,8 @@ package probe;
  * 再用 Cool Request → Call this Method 调它，检查响应区 Trace 页签是否出现根节点
  * {@code TraceProbe.Inner.ping}。
  * <p>
- * 这一条专门验「嵌套类追踪」：嵌套类的 JVM 二进制名带 $（probe.TraceProbe$Inner），
- * 与 PSI 点号名（probe.TraceProbe.Inner）形态不同，两边不归一化就对不上。
+ * 这一条专门验「嵌套类追踪」：嵌套类的 JVM 二进制名带 $（cn.song.mpsvwalk.TraceProbe$Inner），
+ * 与 PSI 点号名（cn.song.mpsvwalk.TraceProbe.Inner）形态不同，两边不归一化就对不上。
  */
 public class TraceProbe {
 

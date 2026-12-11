@@ -144,10 +144,10 @@ Write-Step '打包 warmup agent（预热语句类，让 premain 必然命中）'
 $warmupDir = Join-Path $buildDir 'warmup'
 New-Item -ItemType Directory -Force -Path $warmupDir | Out-Null
 $mf = Join-Path $warmupDir 'MANIFEST.MF'
-[System.IO.File]::WriteAllText($mf, "Manifest-Version: 1.0`r`nPremain-Class: demo.WarmupAgent`r`n`r`n", (New-Object System.Text.UTF8Encoding($false)))
+[System.IO.File]::WriteAllText($mf, "Manifest-Version: 1.0`r`nPremain-Class: cn.song.jdk21repro.WarmupAgent`r`n`r`n", (New-Object System.Text.UTF8Encoding($false)))
 $warmupJar = Join-Path $warmupDir 'warmup-agent.jar'
 $jarExe = Join-Path $Jdk 'bin\jar.exe'
-& $jarExe cfm $warmupJar $mf -C $classesDir 'demo/WarmupAgent.class'
+& $jarExe cfm $warmupJar $mf -C $classesDir 'cn/song/jdk21repro/WarmupAgent.class'
 if ($LASTEXITCODE -ne 0) {
     Write-Host '[FATAL] warmup agent 打包失败' -ForegroundColor Red
     exit 2
@@ -157,7 +157,7 @@ Write-Host "[ok] warmup agent → $warmupJar"
 # ---------------------------------------------------------------- 6. 跑
 Write-Step '运行三格（真 JVM + 真 -javaagent + 真子进程）'
 $enc = @('-Dstdout.encoding=UTF-8', '-Dstderr.encoding=UTF-8', '-Dfile.encoding=UTF-8')
-& $javaExe @enc -cp $classesDir demo.Jdk21ReproMain run $AgentJar $warmupJar $MysqlJar $OutDir $javaExe
+& $javaExe @enc -cp $classesDir cn.song.jdk21repro.Jdk21ReproMain run $AgentJar $warmupJar $MysqlJar $OutDir $javaExe
 $rc = $LASTEXITCODE
 
 Write-Host ''

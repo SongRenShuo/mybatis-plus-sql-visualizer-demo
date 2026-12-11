@@ -1,4 +1,4 @@
-package probe.perf;
+package cn.song.mpsvwalk.perf;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

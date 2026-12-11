@@ -36,3 +36,9 @@ cd <插件仓库>
 ## 说明
 
 `.idea/` 在本仓被 git 忽略（与其它模块一致），所以**数据源配置只存在于本地**，不进版本库；换机器要重建一次数据源。
+
+## 构建归属（Tier B）
+
+本模块属于 Tier B（独立复现），**默认不加入根 `pom.xml` 的聚合**，因此根构建不会编译它；请按上面「怎么跑」一节独立使用。
+单独构建命令：`mvn -f mpsv-walk-proj/pom.xml compile`。
+同属 Tier B 的还有 `agent-premain-hostile-loader-repro/`、`cust-big-demo/`、`jdk21-premain-crash-demo/`、`mp-big-demo/`，同样不进根聚合。

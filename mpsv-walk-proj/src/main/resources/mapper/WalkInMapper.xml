@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="probe.WalkInMapper">
+
+  <!-- B1（FR-0052 多行粘贴复验）：foreach 集合值框填 1/2/3 后期望 IN (1, 2, 3)。
+       走查用 XML（一次性工程 mpsv-walk-proj），不进任何门禁。 -->
+  <select id="selectByIds" resultType="probe.User">
+    SELECT id, username
+    FROM [user]
+    WHERE id IN
+    <foreach collection="ids" item="id" open="(" separator="," close=")">
+      #{id}
+    </foreach>
+  </select>
+
+</mapper>

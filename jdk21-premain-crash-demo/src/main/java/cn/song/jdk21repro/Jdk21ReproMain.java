@@ -1,4 +1,4 @@
-package demo;
+package cn.song.jdk21repro;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -200,7 +200,7 @@ public final class Jdk21ReproMain {
         cmd.add("-javaagent:" + agentJar.getAbsolutePath() + "=port=" + freePort() + ";logLevel=warn");
         cmd.add("-cp");
         cmd.add(mysqlJar != null && mysqlJar.isFile() ? cp + File.pathSeparator + mysqlJar.getAbsolutePath() : cp);
-        cmd.add("demo.Jdk21ReproMain");
+        cmd.add("cn.song.jdk21repro.Jdk21ReproMain");
         cmd.add("child");
 
         final ProcessBuilder pb = new ProcessBuilder(cmd);

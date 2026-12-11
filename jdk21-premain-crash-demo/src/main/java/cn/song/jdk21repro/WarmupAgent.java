@@ -1,4 +1,4 @@
-package demo;
+package cn.song.jdk21repro;
 
 import java.lang.instrument.Instrumentation;
 

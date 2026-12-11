@@ -1,4 +1,4 @@
-package probe.perf;
+package cn.song.mpsvwalk.perf;
 
 import java.util.List;
 import org.apache.ibatis.annotations.Delete;

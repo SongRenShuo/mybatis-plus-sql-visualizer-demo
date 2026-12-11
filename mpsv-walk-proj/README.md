@@ -12,10 +12,10 @@ SQL Visualizer 插件的一次性真机走查工程（原在插件仓外，测�
 
 | 文件 | 用途 |
 |---|---|
-| `probe/ProbeService.java` | `userMapper.delete(...)` 链——光标放进去按 `Alt+Shift+Q` 出预览，可执行、可走「更多 → 回滚 SQL → 粘贴快照 → 回填」 |
-| `probe/ProbeFail.java` + `probe/Ghost.java` | 映射一张**不存在**的表——让预览执行必然失败，用来验错误定位按钮的出现/不出现 |
-| `probe/ProbeMapper.java` | 注解 SQL：一条 DELETE、一条 SELECT，以及千行 VALUES 的 `<foreach>` 批量 INSERT（验插入列提示） |
-| `probe/User.java` | 对应 `dbo.[user]` 的实体 |
+| `cn/song/mpsvwalk/ProbeService.java` | `userMapper.delete(...)` 链——光标放进去按 `Alt+Shift+Q` 出预览，可执行、可走「更多 → 回滚 SQL → 粘贴快照 → 回填」 |
+| `cn/song/mpsvwalk/ProbeFail.java` + `cn/song/mpsvwalk/Ghost.java` | 映射一张**不存在**的表——让预览执行必然失败，用来验错误定位按钮的出现/不出现 |
+| `cn/song/mpsvwalk/ProbeMapper.java` | 注解 SQL：一条 DELETE、一条 SELECT，以及千行 VALUES 的 `<foreach>` 批量 INSERT（验插入列提示） |
+| `cn/song/mpsvwalk/User.java` | 对应 `dbo.[user]` 的实体 |
 | `batch1000.sql` | 1000 行 VALUES 的 INSERT（40 KB），用来验预览编辑的插入列 inlay |
 
 ## 怎么跑
@@ -28,7 +28,7 @@ docker start mpsv-mssql
 cd <插件仓库>
 ./gradlew runIde -PgifRecord=true --args="<本目录绝对路径>"
 
-# 3. 沙盒里打开 probe 下的文件，光标放进 Wrapper 链，按 Alt+Shift+Q
+# 3. 沙盒里打开 cn/song/mpsvwalk 下的文件，光标放进 Wrapper 链，按 Alt+Shift+Q
 ```
 
 `-PgifRecord=true` 走 262 平台沙盒；不带该参数走 243。数据源需在沙盒里建一次（Database 工具窗 `+` → `Data Source from URL` → `jdbc:sqlserver://127.0.0.1:14333;database=master` → 认证改 User & Password → Schemas 页勾 `Default schema (dbo)`），建好后 IDE 会自行内省。

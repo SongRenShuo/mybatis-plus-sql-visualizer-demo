@@ -1,4 +1,4 @@
-package probe;
+package cn.song.mpsvwalk;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;

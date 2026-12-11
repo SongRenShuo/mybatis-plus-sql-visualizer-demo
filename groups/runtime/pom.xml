@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 运行期族（4 个）：数据库方言、分片日志与并行捕获复验。 -->
+    <groupId>cn.song</groupId>
+    <artifactId>mybatis-visualizer-group-runtime</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>group-runtime</name>
+    <description>运行期语料分片；纯聚合，模块目录仍在仓库根层</description>
+
+    <modules>
+        <module>../../oracle-demo</module>
+        <module>../../shardingsphere-h2-demo</module>
+        <module>../../gauss-multi-module-a</module>
+        <module>../../gauss-multi-module-b</module>
+    </modules>
+</project>

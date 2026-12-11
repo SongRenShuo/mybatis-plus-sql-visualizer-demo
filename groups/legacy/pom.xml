@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 老栈族（4 个）：原生 MyBatis、iBatis 2.x 与 JDK 1.6 时代栈。 -->
+    <groupId>cn.song</groupId>
+    <artifactId>mybatis-visualizer-group-legacy</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>group-legacy</name>
+    <description>老栈语料分片；纯聚合，模块目录仍在仓库根层</description>
+
+    <modules>
+        <module>../../native-mybatis-demo</module>
+        <module>../../ibatis2-demo</module>
+        <module>../../ibatis-callsite-demo</module>
+        <module>../../jdk16-demo</module>
+    </modules>
+</project>

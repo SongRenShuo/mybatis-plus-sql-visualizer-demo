@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ORM 族（6 个）：MyBatis-Plus 主线 + Kotlin / 自研 Wrapper / 其它 ORM 识别器。 -->
+    <groupId>cn.song</groupId>
+    <artifactId>mybatis-visualizer-group-orm</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>group-orm</name>
+    <description>ORM 族语料分片；纯聚合，模块目录仍在仓库根层</description>
+
+    <modules>
+        <module>../../mybatis-plus-demo</module>
+        <module>../../mybatis-plus-join-demo</module>
+        <module>../../mybatis-plus-kotlin-demo</module>
+        <module>../../custom-wrapper-demo</module>
+        <module>../../mp-jar-model-lib</module>
+        <module>../../multi-orm-demo</module>
+    </modules>
+</project>

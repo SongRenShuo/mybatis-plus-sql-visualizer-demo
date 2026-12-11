@@ -64,6 +64,13 @@ visualizer-demo/
 │   └── 文档命名规范-说明文档.md
 ├── tools/
 │   └── gen_big_module.py              # 两个大语料模块的唯一生成器，零手工改动
+├── groups/                            # M8 逻辑分层：只加聚合入口，不移动模块目录
+│   ├── pom.xml                        # 总入口，聚合 5 个分组；不挂进根 pom 的 <modules>
+│   ├── orm/pom.xml                    # 6 个：MP 主线 + Kotlin / 自研 Wrapper / 其它 ORM
+│   ├── jpa/pom.xml                    # 9 个：Hibernate / 嵌入列 / JAR 态继承 / 影子实体
+│   ├── legacy/pom.xml                 # 4 个：原生 MyBatis / iBatis 2.x / JDK 1.6
+│   ├── runtime/pom.xml                # 4 个：方言 / 分片日志 / 并行捕获
+│   └── framework/pom.xml              # 2 个：帧过滤前缀 JAR / 目录双态
 │
 ├── 【Tier A · 根 pom 聚合，25 个，受 mvnd compile 门禁】
 │   ├── 主语料宿主
@@ -144,9 +151,10 @@ visualizer-demo/
 | M2 | `mpsv-walk-proj/pom.xml` 的 artifactId 改为 `mpsv-walk-proj`（取目录名为准，零链接破坏）；Tier B 是否入根 pom 的决策写入登记表（默认不入） | 目录名=坐标 30/30；根 `mvnd compile` BUILD SUCCESS |
 | M3 | `probe` 8 文件 + `demo` 2 文件用 IDE 重构迁至 `cn.song.<模块>`；同步 `jdk21-premain-crash-demo/run.ps1`、`ibatis2-demo/README.md` 等外部引用；白名单 2 处不动 | 全仓 `package (probe\|demo)\.` = 0（白名单除外）；受影响模块编译绿 |
 | M4 | 资源逐项判定表：对 §一.7 每个文件给出「运行期必需 / 验收夹具 / 构建产物」结论与理由，只迁移判定为夹具的项；jar 产物改为登记白名单 + 再生成命令 | 判定表条目数 = 实测文件数；迁移后相关模块编译绿；既有端点清单不减少 |
-| M5 | README 治理：场景清单迁 `docs/索引/场景清单.md`、版本墙迁 `docs/调研报告/`、事故说明迁新建 `docs/事故报告/`；修 `:35`、`:143` 两行共 3 处失效路径引用；5 个 md 按原日期补 `HHMM` 段 | README ≤ 20,000 字节；失效路径引用 0、Markdown 本地断链 0；文档命名合规 13/13 |
+| M5 | README 治理：场景清单迁 `docs/索引/场景清单.md`、版本墙迁 `docs/调研报告/`、事故说明迁新建 `docs/事故报告/`；修 `:35`、`:143` 两行共 3 处失效路径引用；5 个 md 按原日期补 `HHMM` 段 | README ≤ 20,000 字节；失效路径引用 0、Markdown 本地断链 0；文档命名合规 15/15 |
 | M6 | 为 6 个无 README 模块补最小 README（用途 / 端点 / 构建命令 / 语料边界） | 30/30 模块有 README |
 | M7 | 全仓回归 + 索引一致性核对，提交 | 根 `mvnd compile` BUILD SUCCESS；`docs/开发计划/*.md` 数量 = 索引条目数 |
+| M8 | 逻辑分层：新增 `groups/` 下 5 个分组聚合 POM + 总入口，不动模块目录；模块登记表补分组映射，README 补按族构建说明 | `mvn -f groups/pom.xml validate` reactor 31 项 BUILD SUCCESS；`mvn -f groups/framework/pom.xml compile` exit 0 且只构建本族；根 pom 的 `<module>` 仍为 25 个 |
 
 ---
 
@@ -158,7 +166,7 @@ visualizer-demo/
 4. 需日期前缀的文档命名合规 15/15（调研报告 2 + 复现用例 5 + 开发计划 8；`docs/索引/` 与无日期前缀的归档文档不计入）；失效路径引用 0、Markdown 本地断链 0；`docs/索引/开发计划.md` 存在且条目数 = 计划文件数（8）。
 5. README 体积 ≤ 20 KB。
 6. 语料语义零回归：既有端点清单（35 项）路径不变；`cust-big-demo` 与 `mp-big-demo` 的 `git diff --stat` 为 0 行改动。
-7. 本轮代码改动为 0（仅 M0 两份文档）。
+7. M8 分组门禁：`mvn -f groups/pom.xml validate` reactor 31 项 BUILD SUCCESS；按族构建只含本族模块（framework 组实测 3 项，exit 0）；根 pom 的 `<module>` 数量保持 25，模块目录零移动。
 
 ---
 
@@ -195,3 +203,4 @@ visualizer-demo/
 - 收口补修（集成分支提交）：`BigMapper.xml` 的 namespace/type 从 `probe.perf.*` 改到 `cn.song.mpsvwalk.perf.*`（M3 受"不改资源"约束留下的尾部）；`mpsv-walk-proj/pom.xml` 的 groupId 从 `probe` 改到 `cn.song`（与根 pom 组织域一致）。
 - **已知残留**：`mp-big-demo/README.md` 中 13 处 `tools/mpbgen/` 路径引用在当前快照无对应目录（生成器实际为 `tools/gen_big_module.py`），属生成语料模块的既有文档，本轮未改；根 README 范围内失效引用已为 0。开发计划 §一.2 中出现的旧坐标 `mpsv-walk-probe` 是基线历史记录，不是活引用。
 - **环境受限未验证**：根聚合 `mvn -q compile` 在 420 秒超时退出（exit 124，无错误输出），**不能记为通过**；改为分模块验证：`mpsv-walk-proj` 收口后 `mvn -q -f …/pom.xml compile` exit 0，`mybatis-plus-join-demo` lane 内 exit 0，`jdk21-premain-crash-demo` 以 JDK 24 + `MAVEN_SKIP_RC=1` exit 0。Tier B 5 模块的完整构建未全量执行（本机缺 JDK 21 / PowerShell / SQL Server 容器）；`jdk16-demo` 需 toolchains `version=1.6`，未在本机验证。
+- 2026-12-11 11:20 M8 落地：新增 `groups/{pom.xml,orm,jpa,legacy,runtime,framework}/pom.xml` 共 6 个纯聚合 POM，25 个模块按 6/9/4/4/2 分片且目录零移动；`groups/pom.xml` 刻意不挂进根 pom，避免同一工程声明两次。实测 `mvn -f groups/pom.xml validate` reactor 31 项 BUILD SUCCESS；`mvn -f groups/framework/pom.xml compile` exit 0 且只含 2 模块 + 1 分组 POM。登记表 §四补分组映射，README 补按族构建说明。

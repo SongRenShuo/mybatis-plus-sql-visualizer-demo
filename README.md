@@ -117,6 +117,21 @@ cd mybatis-plus-demo && mvn clean compile
 JUnit 用例自建/自拆 `gdb_case_*` 临时表，不依赖 `db/schema.sql`；`gdb_device` 表（含保留字列）是
 demo 服务面的持久表，随 `db/schema.sql` 维护。
 
+## 分组构建（逻辑分层）
+
+`groups/` 提供按语料族构建入口，**不移动任何模块目录**；分组 POM 只是聚合，不向子项目传递依赖或属性，各子项目仍保留自己的 parent。根 `pom.xml` 保持 25 个 `<module>` 不变，分组 POM 刻意不挂进根聚合（避免同一工程被声明两次）。
+
+```bash
+mvn -f groups/pom.xml validate          # 全部分组解析，31 个 reactor 工程
+mvn -f groups/orm/pom.xml compile       # ORM 族：6 个模块
+mvn -f groups/jpa/pom.xml compile       # JPA 族：9 个模块
+mvn -f groups/legacy/pom.xml compile    # 老栈族：4 个模块
+mvn -f groups/runtime/pom.xml compile   # 运行期族：4 个模块
+mvn -f groups/framework/pom.xml compile # 自研框架族：2 个模块
+```
+
+Tier B 的 5 个独立复现工程不纳入分组，仍按 [模块登记表](docs/索引/模块登记表.md) §一 的单独命令构建。
+
 ## 详细文档索引
 
 详细走查与场景覆盖内容已从本 README 拆出，按下列落点查阅（原内容完整迁移，仅按新落点调整本地链接相对路径）：

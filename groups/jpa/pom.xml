@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- JPA 族（9 个）：Hibernate 主语料、嵌入列、JAR 态实体继承矩阵、影子实体、代码式命名。 -->
+    <groupId>cn.song</groupId>
+    <artifactId>mybatis-visualizer-group-jpa</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>group-jpa</name>
+    <description>JPA 族语料分片；纯聚合，模块目录仍在仓库根层</description>
+
+    <modules>
+        <module>../../jpa-hibernate-demo</module>
+        <module>../../jpa-embedded-prefix-demo</module>
+        <module>../../jpa-jar-base-lib</module>
+        <module>../../jpa-jar-src-parent</module>
+        <module>../../jpa-jar-model-lib</module>
+        <module>../../jpa-jar-model-demo</module>
+        <module>../../shadow-entity-lib</module>
+        <module>../../shadow-entity-demo</module>
+        <module>../../code-naming-embedded-demo</module>
+    </modules>
+</project>

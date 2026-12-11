@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="probe.perf.BigMapper">
+<mapper namespace="cn.song.mpsvwalk.perf.BigMapper">
 
-  <resultMap id="BaseResultMap" type="probe.perf.BigEntity">
+  <resultMap id="BaseResultMap" type="cn.song.mpsvwalk.perf.BigEntity">
     <id column="id" property="id"/>
     <result column="tenant_code" property="tenantCode"/>
     <result column="amount" property="amount"/>

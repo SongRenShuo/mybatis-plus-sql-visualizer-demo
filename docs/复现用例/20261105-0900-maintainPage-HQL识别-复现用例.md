@@ -11,7 +11,7 @@
 
 ## 复现文件
 
-`jpa-hibernate-demo/src/main/resources/pages/user-maintain-hql.xml`
+`jpa/jpa-hibernate-demo/src/main/resources/pages/user-maintain-hql.xml`
 
 ```xml
 <maintainPage id="userHqlMaintain" entityClass="cn.song.jpademo.entity.UserEntity">
@@ -46,7 +46,7 @@ select u.id, u.username, u.email, u.firstName, u.lastName, u.age
 
 ## 反向对照（不能误判）
 
-`mybatis-plus-demo/src/main/resources/pages/user-maintain.xml` 的 `orderMaintain`：
+`orm/mybatis-plus-demo/src/main/resources/pages/user-maintain.xml` 的 `orderMaintain`：
 
 ```xml
 <maintainPage entityClass="...entity.Order">
@@ -71,7 +71,7 @@ select u.id, u.username, u.email, u.firstName, u.lastName, u.age
 
 ## 变体二：没有 entityClass、没有 type 的 `<dataValue>`
 
-复现文件：`jpa-hibernate-demo/src/main/resources/pages/user-data-value.xml`
+复现文件：`jpa/jpa-hibernate-demo/src/main/resources/pages/user-data-value.xml`
 
 ```xml
 <pageConfig>

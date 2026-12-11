@@ -13,14 +13,14 @@
     <description>JPA 族语料分片；纯聚合，模块目录仍在仓库根层</description>
 
     <modules>
-        <module>../../jpa-hibernate-demo</module>
-        <module>../../jpa-embedded-prefix-demo</module>
-        <module>../../jpa-jar-base-lib</module>
-        <module>../../jpa-jar-src-parent</module>
-        <module>../../jpa-jar-model-lib</module>
-        <module>../../jpa-jar-model-demo</module>
-        <module>../../shadow-entity-lib</module>
-        <module>../../shadow-entity-demo</module>
-        <module>../../code-naming-embedded-demo</module>
+        <module>jpa-hibernate-demo</module>
+        <module>jpa-embedded-prefix-demo</module>
+        <module>jpa-jar-base-lib</module>
+        <module>jpa-jar-src-parent</module>
+        <module>jpa-jar-model-lib</module>
+        <module>jpa-jar-model-demo</module>
+        <module>shadow-entity-lib</module>
+        <module>shadow-entity-demo</module>
+        <module>code-naming-embedded-demo</module>
     </modules>
 </project>

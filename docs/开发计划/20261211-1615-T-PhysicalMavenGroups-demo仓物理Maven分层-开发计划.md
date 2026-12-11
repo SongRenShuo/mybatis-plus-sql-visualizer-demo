@@ -67,4 +67,9 @@ visualizer-demo/
 
 ## 六、实施记录
 
-- 2026-12-11 16:15 计划落笔；用户拍板物理分层后开写。
+- 2026-12-11 16:15 计划落笔（`1cd2cac6`）；用户拍板物理分层后开写。
+- M1：30 个模块 `git mv` 入 5 族 + `repro/`，`groups/*/pom.xml` 迁到各族、`groups/pom.xml` 删除；28821 个文件整体重命名，零内容改动。
+- M2：根 pom `<module>` 25→5；各族 pom `<module>` 从 `../../x` 改为 `x`；根 reactor `mvn -f pom.xml validate` 31 项 BUILD SUCCESS。
+- M3：生成器 `PROJECT_DIR` 改为 `<root>/repro/cust-big-demo`（只核常量不执行）；根 README 24 链接 + cd 示例、模块 README 兄弟链接、场景清单、登记表、复现用例路径全部同步。
+- M4：5 个族 pom 独立 `validate` 均 exit 0；全仓 Markdown 本地断链 0（示意计划册除外）；生成语料内容零改动；README 19,094 字节 ≤20 KB；`groups/` 引用清零。
+- 提交：M1~M4 合并为一次本地提交（目录整体重命名 + 引用同步）。未 merge / 未 push。

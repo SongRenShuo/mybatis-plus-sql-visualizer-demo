@@ -19,79 +19,15 @@
     <description>mybatis-plus-sql-visualizer 插件测试用例 Demo 集合（多模块聚合）</description>
 
     <modules>
-        <module>shardingsphere-h2-demo</module>
-        <module>mp-jar-model-lib</module>
-        <module>mybatis-plus-demo</module>
-        <module>mybatis-plus-join-demo</module>
         <!--
-          自研 Wrapper 分层 + Service 封装复现（D256）：四层自研 wrapper 类名、FrameworkService
-          转发、Repository 注入；独立模块 + HTTP 端点（8083），复用 mpj_demo 库的
-          car_device_info / station_info（表由 mybatis-plus-join-demo 的 db/schema.sql 建）。
+          2026-12-11 物理分层：25 个语料模块按族归入 5 个聚合目录。
+          各目录自带 pom 聚合本族模块；此处只列族目录，不向子工程传递依赖/属性。
+          顺序即构建顺序：orm -> jpa -> legacy -> runtime -> framework。
         -->
-        <module>custom-wrapper-demo</module>
-        <module>jpa-hibernate-demo</module>
-        <!-- @Embedded 嵌入列前缀（Hibernate component-path 命名）复现用例；见模块 README -->
-        <module>jpa-embedded-prefix-demo</module>
-        <module>mybatis-plus-kotlin-demo</module>
-        <module>multi-orm-demo</module>
-        <!--
-          selfdev-shared-lib 必须先于 selfdev-framework-demo：后者以依赖 JAR 形态引它。
-          注意 IDEA 的 Maven workspace 解析会把该依赖还原成兄弟模块的 target/classes（目录形态），
-          走查「帧来源=JAR」档需先根目录 install、再把本模块在 Maven 面板里 Unload，
-          详见 selfdev-shared-lib/README.md。
-        -->
-        <module>selfdev-shared-lib</module>
-        <module>selfdev-framework-demo</module>
-        <!-- 原生 MyBatis（mybatis-config.xml 单配置）语料：插件 3.25「自动注入拦截器」验收宿主 -->
-        <module>native-mybatis-demo</module>
-        <module>ibatis2-demo</module>
-        <!--
-          「调用处（上一层）预览 SQL 图标」验收语料：无注解实体 + 历史屎山写法（零第三方依赖，不引 iBatis/Spring），
-          调用行 r2954Entity.qryOpGuideModelByName(...) → 实体内 baseDao.queryForObject("ns.id", in) → sqlmap 语句，
-          验收面在 IDE gutter 图标而非控制台输出，详见模块 README。
-        -->
-        <module>ibatis-callsite-demo</module>
-        <!--
-          jpa-jar-model-lib 必须先于 jpa-jar-model-demo：后者以依赖 JAR 形态引它
-          （实体/嵌入类/仓库接口都在 JAR 里，宿主无源码）。单模块构建 demo 前需先
-          install 后者，详见 jpa-jar-model-lib/README.md。
-        -->
-        <!--
-          继承矩阵（插件仓 T-EntityInheritanceMatrix）的两份「父类来源」夹具，必须先于
-          jpa-jar-model-lib：后者以 provided 依赖按坐标引它们（实体在实体库、父类在别处）。
-          - jpa-jar-base-lib：父类在**另一个 jar**（E4）
-          - jpa-jar-src-parent：父类在**源码模块**（E2，走查时挂它的 src/main/java 源根）
-        -->
-        <module>jpa-jar-base-lib</module>
-        <module>jpa-jar-src-parent</module>
-        <module>jpa-jar-model-lib</module>
-        <module>jpa-jar-model-demo</module>
-        <!--
-          shadow-entity-lib 必须先于 shadow-entity-demo：后者以依赖 JAR 形态引它
-          （JAR 版实体 + DAO + 带 HQL 的方法体都在 JAR 里），而宿主模块源码里另有一份
-          同包同名（同 FQN）的影子实体——复现「jar 内宿主叠加工程同 FQN 影子实体
-          致实体不可解析」缺陷。单模块构建 demo 前需先 install 后者，
-          详见 shadow-entity-lib/README.md。
-        -->
-        <module>shadow-entity-lib</module>
-        <module>shadow-entity-demo</module>
-        <!-- Oracle 增强捕获复现语料：MyBatis-Plus 业务 SQL 全走 PreparedStatement，见模块 README -->
-        <module>oracle-demo</module>
-        <!-- Gauss 双模块并行捕获复验 A：8091，表 gm_item_a -->
-        <module>gauss-multi-module-a</module>
-        <!-- Gauss 双模块并行捕获复验 B：8092，表 gm_item_b -->
-        <module>gauss-multi-module-b</module>
-        <!--
-          JDK 1.6 时代栈语料：Spring Boot 1.5.22 + 内嵌 Tomcat 7 + MyBatis 3.4 + Connector/J 5.1。
-          编译与测试强制走 toolchains 的真 JDK 6（mvnd 宿主 JVM 17 不能 -target 1.6），
-          需 ~/.m2/toolchains.xml 提供 version=1.6 实体，缺它则本模块构建失败（刻意设计），见模块 README。
-        -->
-        <module>jdk16-demo</module>
-        <!--
-          嵌入列命名策略**写在 Java 配置类**里（不是 application.yml）的语料：实体与 @Embedded
-          值对象全在工程源码，模块自带 resources 但命名配置只在代码里——复现「模块已知 + 代码式
-          命名配置」判定漏扫致嵌入列丢段前缀（插件仓 T-EmbeddedNamingProbeGap），详见模块 README。
-        -->
-        <module>code-naming-embedded-demo</module>
+        <module>orm</module>
+        <module>jpa</module>
+        <module>legacy</module>
+        <module>runtime</module>
+        <module>framework</module>
     </modules>
 </project>

@@ -13,9 +13,9 @@
     <description>老栈语料分片；纯聚合，模块目录仍在仓库根层</description>
 
     <modules>
-        <module>../../native-mybatis-demo</module>
-        <module>../../ibatis2-demo</module>
-        <module>../../ibatis-callsite-demo</module>
-        <module>../../jdk16-demo</module>
+        <module>native-mybatis-demo</module>
+        <module>ibatis2-demo</module>
+        <module>ibatis-callsite-demo</module>
+        <module>jdk16-demo</module>
     </modules>
 </project>

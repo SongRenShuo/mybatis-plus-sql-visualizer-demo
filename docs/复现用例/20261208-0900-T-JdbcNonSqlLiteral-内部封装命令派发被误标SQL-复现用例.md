@@ -20,7 +20,7 @@ execute("pushProcess", update);                     // ← 同样出现
 
 | 文件 | 位置 | 内容 |
 |---|---|---|
-| `mybatis-plus-demo/src/main/java/cn/song/mybatisplusdemo/repro/CommandDispatchRepro.java` | L56-L66 | 现场同构入口 `handle(model, history, complete, removed)`：`process(...)` → `if (!removed.isEmpty()) execute("deleteTasks", identity(model));` → `execute("pushProcess", update);` |
+| `orm/mybatis-plus-demo/src/main/java/cn/song/mybatisplusdemo/repro/CommandDispatchRepro.java` | L56-L66 | 现场同构入口 `handle(model, history, complete, removed)`：`process(...)` → `if (!removed.isEmpty()) execute("deleteTasks", identity(model));` → `execute("pushProcess", update);` |
 | 同上 | L96-L98 | 内部命令派发 `private Object execute(String operation, Object payload)`（方法名撞 JDBC 白名单，首参是命令名、不是 SQL） |
 | 同上 | L71-L89 | 三条对照：`dbHelper.update("DELETE FROM user WHERE id = :id", …)`、`dbHelper.queryForList("SELECT … FROM user …")`、拼接形态 `String sql = "SELECT id, " + column + " FROM user …"` |
 
@@ -29,7 +29,7 @@ execute("pushProcess", update);                     // ← 同样出现
 
 ## 复现步骤
 
-1. 用装了本插件的 IDE 打开 demo 工程，定位到 `mybatis-plus-demo` 模块；
+1. 用装了本插件的 IDE 打开 demo 工程，定位到 `orm/mybatis-plus-demo` 模块；
 2. 打开 `CommandDispatchRepro.java`，看 `handle(...)` **方法名行**与**方法体里两行 `execute("命令名", …)`** 的行首
    （两条入口：方法定义行 T-DaoSql-04 / 调用行 JDBC 通道）；
 3. 对照三条 `*PositiveControl` 方法：真 SQL 字面量与拼接形态的行首；

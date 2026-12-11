@@ -13,7 +13,7 @@
     <description>自研框架语料分片；纯聚合，模块目录仍在仓库根层</description>
 
     <modules>
-        <module>../../selfdev-shared-lib</module>
-        <module>../../selfdev-framework-demo</module>
+        <module>selfdev-shared-lib</module>
+        <module>selfdev-framework-demo</module>
     </modules>
 </project>

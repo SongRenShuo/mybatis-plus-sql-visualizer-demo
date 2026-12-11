@@ -34,7 +34,7 @@ private <T> T getUniqueResult(String label, String hql, String[] names, Object[]
 
 ## 复现文件（本仓脱敏版）
 
-`jpa-hibernate-demo/src/main/java/cn/song/jpademo/service/impl/WmsBookingLookupSupport.java`
+`jpa/jpa-hibernate-demo/src/main/java/cn/song/jpademo/service/impl/WmsBookingLookupSupport.java`
 
 | 用户现场 | 复现文件（脱敏） | 说明 |
 |---|---|---|
@@ -45,7 +45,7 @@ private <T> T getUniqueResult(String label, String hql, String[] names, Object[]
 
 DAO 侧新增了双数组重载（用户现场就是 `findByQuery(hql, String[], Object[])`）：
 
-- `jpa-hibernate-demo/src/main/java/cn/song/jpademo/dao/CommonDao.java` → `<T> List<T> findByQuery(String hql, String[] paramNames, Object[] paramValues)`
+- `jpa/jpa-hibernate-demo/src/main/java/cn/song/jpademo/dao/CommonDao.java` → `<T> List<T> findByQuery(String hql, String[] paramNames, Object[] paramValues)`
 - 实现：`dao/impl/CommonDaoHibernateImpl.java`（委托 `HibernateTemplate.findByNamedParam`）
 
 ## 复现步骤

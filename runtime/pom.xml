@@ -13,9 +13,9 @@
     <description>运行期语料分片；纯聚合，模块目录仍在仓库根层</description>
 
     <modules>
-        <module>../../oracle-demo</module>
-        <module>../../shardingsphere-h2-demo</module>
-        <module>../../gauss-multi-module-a</module>
-        <module>../../gauss-multi-module-b</module>
+        <module>oracle-demo</module>
+        <module>shardingsphere-h2-demo</module>
+        <module>gauss-multi-module-a</module>
+        <module>gauss-multi-module-b</module>
     </modules>
 </project>

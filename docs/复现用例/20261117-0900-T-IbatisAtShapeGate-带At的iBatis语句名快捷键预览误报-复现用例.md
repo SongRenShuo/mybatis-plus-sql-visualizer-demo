@@ -16,11 +16,11 @@ cQAccountTypeByAccountType@custmg.qAccountTypeByAccountType
 
 | 文件 | 位置 | 内容 |
 |---|---|---|
-| `ibatis2-demo/src/main/resources/sqlmap/AccountType.xml` | L15 | `<sqlMap namespace="cQAccountTypeByAccountType@custmg">` |
+| `legacy/ibatis2-demo/src/main/resources/sqlmap/AccountType.xml` | L15 | `<sqlMap namespace="cQAccountTypeByAccountType@custmg">` |
 | 同上 | L18-L22 | `<select id="qAccountTypeByAccountType" resultClass="java.util.HashMap">`，SQL 为 `SELECT ACCOUNT_TYPE, FLAG, SHOW_FLAG FROM T_ACCOUNT_TYPE WHERE ACCOUNT_TYPE = #accountType#`（iBatis 2 的 `#x#` 占位符） |
-| `ibatis2-demo/src/main/resources/sqlmap-config.xml` | L41 | `<sqlMap resource="sqlmap/AccountType.xml"/>`（L37 的 `User.xml` 保留） |
-| `ibatis2-demo/src/main/java/cn/song/ibatis2demo/UserDao.java` | L95 | `Object queryAccountTypeByAccountType(java.util.Map<String, Object> inMap)` |
-| `ibatis2-demo/src/main/java/cn/song/ibatis2demo/UserDaoImpl.java` | L25、L27-L30 | 新增字段 `baseDao`（`SqlMapClient` 类型，与 `client` 在构造器里一并赋值） |
+| `legacy/ibatis2-demo/src/main/resources/sqlmap-config.xml` | L41 | `<sqlMap resource="sqlmap/AccountType.xml"/>`（L37 的 `User.xml` 保留） |
+| `legacy/ibatis2-demo/src/main/java/cn/song/ibatis2demo/UserDao.java` | L95 | `Object queryAccountTypeByAccountType(java.util.Map<String, Object> inMap)` |
+| `legacy/ibatis2-demo/src/main/java/cn/song/ibatis2demo/UserDaoImpl.java` | L25、L27-L30 | 新增字段 `baseDao`（`SqlMapClient` 类型，与 `client` 在构造器里一并赋值） |
 | 同上 | L144-L148 | 方法体：`baseDao.queryForObject("cQAccountTypeByAccountType@custmg.qAccountTypeByAccountType", inMap)` |
 
 两处刻意形态，别顺手改：语句名里的 `@`，以及接收者叫 `baseDao`（真机里接收者就是这个名字，
@@ -28,7 +28,7 @@ cQAccountTypeByAccountType@custmg.qAccountTypeByAccountType
 
 ## 复现步骤
 
-1. 用装了本插件的 IDE 打开 demo 工程，定位到 `ibatis2-demo` 模块；
+1. 用装了本插件的 IDE 打开 demo 工程，定位到 `legacy/ibatis2-demo` 模块；
 2. 打开 `UserDaoImpl.java`，把光标放进 `queryAccountTypeByAccountType` 方法体里那行语句名
    **字符串字面量内部**（L147）；
 3. 按 `Alt+Shift+Q`；

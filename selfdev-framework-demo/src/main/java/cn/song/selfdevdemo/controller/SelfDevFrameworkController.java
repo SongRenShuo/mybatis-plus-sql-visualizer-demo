@@ -9,6 +9,7 @@ import cn.song.selfdevdemo.service.SourceCaptureToolSiteService;
 import cn.song.selfdevdemo.service.SourceCaptureWriteService;
 
 import com.corp.engine.SqlPrintInterceptor;
+import com.corp.jarengine.JarSqlInterceptor;
 import com.corp.meta.PaginResult;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -104,6 +105,9 @@ public class SelfDevFrameworkController {
         result.put("H-框架自发 SQL（栈上无业务帧）", Arrays.asList(
                 "GET  /selfdev/health/framework-probe       ← 35：框架线程跑 SELECT 1 FROM DUAL，栈上无业务帧（FR-0053 现场形态）",
                 "GET  /selfdev/health/framework-probe-sync  ← 36：对照，同一 SQL 在请求线程上跑，栈上保留业务帧"));
+        result.put("H2-框架在依赖 JAR 里（无源码，FR-0053 F1 形态）", Arrays.asList(
+                "GET  /selfdev/health/jar-framework-probe       ← 37：JAR 框架线程跑 SELECT 1 FROM DUAL；前缀登记 com.corp.jarengine. 后期望 ⚠无源码，不可跳转",
+                "GET  /selfdev/health/jar-framework-probe-sync  ← 38：对照，JAR 框架拦截器在请求线程跑；修复后显示与跳转都落业务帧"));
         result.put("前缀登记建议", Arrays.asList(
                 "普通端点：登记 com.corp.engine.",
                 "分页端点（paged / paged-deep）：额外登记 com.corp.meta.",
@@ -382,6 +386,37 @@ public class SelfDevFrameworkController {
         result.put("thread", Thread.currentThread().getName());
         result.put("sql", "SELECT 1 FROM DUAL");
         result.put("note", "同步：请求线程执行，栈上保留业务帧");
+        return result;
+    }
+
+    // ==================== H2 组：框架在依赖 JAR 里（无源码，FR-0053 F1 形态） ====================
+
+    /**
+     * 37. 框架在 JAR 里的探活 SQL（框架自己的线程）：栈上无业务帧、且框架帧解析不到源码。
+     * <p>前缀覆盖 {@code com.corp.jarengine.} 后应显示「无源码，不可跳转」（F3 c2）。
+     */
+    @GetMapping("/health/jar-framework-probe")
+    public Map<String, Object> jarFrameworkProbe() {
+        JarSqlInterceptor.get().probeOnFrameworkThread();
+        Map<String, Object> result = new LinkedHashMap<String, Object>();
+        result.put("dispatched", "corp-jar-engine-sql-probe");
+        result.put("sql", "SELECT 1 FROM DUAL");
+        result.put("note", "异步：SQL 由 JAR 里的框架线程发出，栈上无业务帧、框架帧无源码");
+        return result;
+    }
+
+    /**
+     * 38. 对照组：JAR 里的框架拦截器在请求线程上跑，栈上保留业务帧（F1 分叉形态）。
+     * <p>修复前：显示落 JAR 框架帧、点击按候选回退到业务帧（两链不同源）；
+     * 修复后：入库期换帧，显示与跳转都落业务帧。
+     */
+    @GetMapping("/health/jar-framework-probe-sync")
+    public Map<String, Object> jarFrameworkProbeSync() {
+        JarSqlInterceptor.get().probeOnCallerThread();
+        Map<String, Object> result = new LinkedHashMap<String, Object>();
+        result.put("thread", Thread.currentThread().getName());
+        result.put("sql", "SELECT 1 FROM DUAL");
+        result.put("note", "同步：请求线程执行，栈上保留业务帧；框架帧在 JAR 里");
         return result;
     }
 

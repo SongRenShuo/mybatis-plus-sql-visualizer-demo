@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+      刻意【不】列进根聚合 POM 的 <modules>：这是一份独立构建的依赖 JAR，
+      只在本地仓库/依赖里出现，IDE 打开聚合工程时拿不到它的源码——
+      用来复现「框架代码在 JAR 里（无源码）」这一形态（FR-0053 的 F1 分叉前提）。
+    -->
+    <groupId>com.corp</groupId>
+    <artifactId>selfdev-jar-framework-lib</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>selfdev-jar-framework-lib</name>
+    <description>FR-0053 F1 语料：仅以依赖 JAR 形态存在的框架 SQL 拦截器（无源码）</description>
+
+    <properties>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+</project>

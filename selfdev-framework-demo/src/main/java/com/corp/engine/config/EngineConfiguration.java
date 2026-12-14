@@ -66,6 +66,16 @@ public class EngineConfiguration {
         return new com.corp.engine.SqlPrintInterceptor(template.getJdbcTemplate());
     }
 
+    /**
+     * JAR 态框架探活拦截器（H2 组语料，FR-0053 F1 用）：同类行为，但类只以依赖 JAR 形态存在、
+     * IDE 工程里没有源码。与上面 {@link com.corp.engine.SqlPrintInterceptor} 的差别就是
+     * 「框架帧能不能在工程里解析到源码」。
+     */
+    @Bean
+    public com.corp.jarengine.JarSqlInterceptor jarSqlInterceptor(javax.sql.DataSource dataSource) {
+        return new com.corp.jarengine.JarSqlInterceptor(dataSource);
+    }
+
     /** 装配完成后把引擎交给静态门面。 */
     @Bean
     public EngineHolder engineHolder(LocalDbService localDbService, MetaDataService metaDataService,

@@ -56,6 +56,19 @@
             <artifactId>selfdev-shared-lib</artifactId>
             <version>1.0.0</version>
         </dependency>
+
+        <!--
+          FR-0053 F1 语料：框架拦截器只以依赖 JAR 形态存在（selfdev-jar-framework-lib 是独立
+          构建的 POM，不在 demo 根聚合 modules 里，IDE 工程没有它的源码）。
+          本地仓库需先执行一次：
+            mvnd -f selfdev-jar-framework-lib/pom.xml install -DskipTests
+          端点在 SelfDevFrameworkController 的 H2 组（/selfdev/health/jar-framework-probe*）。
+        -->
+        <dependency>
+            <groupId>com.corp</groupId>
+            <artifactId>selfdev-jar-framework-lib</artifactId>
+            <version>1.0.0</version>
+        </dependency>
     </dependencies>
 
     <build>

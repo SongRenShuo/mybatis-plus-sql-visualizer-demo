@@ -151,7 +151,7 @@ com.corp.engine.DataUpdateTool#findByFilter    ← 汇聚门面
 > 落点本身正确（该行确实在调字典工具类），并直接证明 **entryKey 是平台引擎的共享帧**，
 > 即本模块 34 号所复现形态的成立前提。
 
-## 四、端点清单（34 个用例 + 1 个索引）
+## 四、端点清单（36 个用例 + 1 个索引）
 
 `GET /selfdev/index` 返回同样的清单。五组维度：调用形态 × 委托深度 × 查询形态 × 写路径 × 执行点所在层。
 
@@ -219,6 +219,27 @@ com.corp.engine.DataUpdateTool#findByFilter    ← 汇聚门面
 > 30/31 与 32/33 须**按编号先后、在同一进程内**连续触发（整帧缓存在 agent 进程内，重启即失效）。
 > 前缀配方分档（P0 / P1 / P2）见 §三 E 组实测。
 
+### H 组｜框架自己发起的 SQL（栈上无业务帧，2026-12-14 新增）
+
+A~E 五组的共同前提是「业务代码要数据，SQL 才发出来」，所以栈上必有业务帧、登记前缀后主位置能上顶。
+H 组把这个前提拿掉：SQL 由框架**自己**发起（连接探活 / 心跳一类，现场形态 `SELECT 1 FROM DUAL`），
+执行点是框架的**内部类**（`com.corp.engine.SqlPrintInterceptor$StatementHandler#invoke`），
+调用栈里一个业务帧都没有。
+
+| # | 端点 | 形态 |
+|---|------|------|
+| 35 | `GET /selfdev/health/framework-probe` | 框架自己的单线程池上跑 `SELECT 1 FROM DUAL`，**栈上无业务帧** |
+| 36 | `GET /selfdev/health/framework-probe-sync` | 对照组：同一段 SQL 在请求线程上跑，栈上保留业务帧 |
+
+**为什么需要这一组**（需求池 FR-0053，提交人 javalover123，2026-12-14）：用户现场截图是
+`[SqlPrintInterceptor.java:196] [SqlPrintInterceptor$StatementHandler#invoke]` + `SELECT 1 FROM DUAL`，
+而**点击跳转却落到业务代码**。两组要回答的是同一件事的两半：
+
+1. 前缀登记后主位置是否还会停在框架帧（35 预期「停」——因为确实没有业务帧可上顶，这不是缺陷）；
+2. 显示段与方法段停在框架帧、跳转却去业务帧时，两条链的分叉点在哪（36 提供「有业务帧」的对照）。
+
+> 35 的 SQL 跑在框架线程上，**curl 返回时 SQL 可能还没执行完**；判读日志面板前等 1~2 秒。
+
 ## 五、构建与运行
 
 ```bash
@@ -231,7 +252,7 @@ cd selfdev-framework-demo && mvnd clean package
 # 启动（IDEA 直接跑 SelfDevFrameworkDemoApplication 亦可）
 java -jar target/selfdev-framework-demo-1.0.0.jar
 
-# 全端点冒烟（35 项，期望 PASS=35 FAIL=0）
+# 全端点冒烟（37 项，期望 PASS=37 FAIL=0）
 bash verify-endpoints.sh
 ```
 

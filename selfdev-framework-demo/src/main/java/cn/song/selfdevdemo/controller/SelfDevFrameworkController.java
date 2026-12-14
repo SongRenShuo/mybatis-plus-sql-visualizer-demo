@@ -8,6 +8,7 @@ import cn.song.selfdevdemo.service.SourceCaptureStyleService;
 import cn.song.selfdevdemo.service.SourceCaptureToolSiteService;
 import cn.song.selfdevdemo.service.SourceCaptureWriteService;
 
+import com.corp.engine.SqlPrintInterceptor;
 import com.corp.meta.PaginResult;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,7 +25,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 自研框架帧过滤前缀测试控制器：34 个用例端点 + 1 个索引端点。
+ * 自研框架帧过滤前缀测试控制器：36 个用例端点 + 1 个索引端点。
  *
  * <p>所有端点都真实执行 SQL，用于在 IDEA 中配合插件的「增强捕获」观察
  * 「源码捕获帧过滤前缀」登记前后的跳转落点差异。逐用例的预期见各 Service 的方法注释，
@@ -56,7 +57,7 @@ public class SelfDevFrameworkController {
     /**
      * GET /selfdev/index
      *
-     * <p>返回五组用例的端点清单，便于逐条 curl 或逐条在 IDEA 中触发。
+     * <p>返回六组用例的端点清单，便于逐条 curl 或逐条在 IDEA 中触发。
      */
     @GetMapping("/index")
     public Map<String, Object> index() {
@@ -100,6 +101,9 @@ public class SelfDevFrameworkController {
                 "GET  /selfdev/tool/dir-shared-first?planIds=PLAN_2026001,PLAN_2026002      ← 32：目录态合流对照，先触发",
                 "GET  /selfdev/tool/dir-shared-second?planIds=PLAN_2026003,PLAN_2026004,PLAN_2026005 ← 33：目录态合流对照，后触发",
                 "GET  /selfdev/tool/mixed-source?planIds=PLAN_2026001,PLAN_2026002  ← 34：业务在目录+内核在 JAR，先直发后经工具类发（真实现场形状）"));
+        result.put("H-框架自发 SQL（栈上无业务帧）", Arrays.asList(
+                "GET  /selfdev/health/framework-probe       ← 35：框架线程跑 SELECT 1 FROM DUAL，栈上无业务帧（FR-0053 现场形态）",
+                "GET  /selfdev/health/framework-probe-sync  ← 36：对照，同一 SQL 在请求线程上跑，栈上保留业务帧"));
         result.put("前缀登记建议", Arrays.asList(
                 "普通端点：登记 com.corp.engine.",
                 "分页端点（paged / paged-deep）：额外登记 com.corp.meta.",
@@ -351,6 +355,34 @@ public class SelfDevFrameworkController {
     public List<Map<String, Object>> mixedSource(
             @RequestParam(defaultValue = "PLAN_2026001,PLAN_2026002") String planIds) {
         return toolSiteService.mixedSourcePair(split(planIds));
+    }
+
+    // ==================== H 组：框架自己发起的 SQL（栈上无业务帧） ====================
+
+    /**
+     * 35. 框架自己的线程上跑探活 SQL。
+     *
+     * <p>调用栈里没有任何业务帧，帧过滤前缀登记再多也无可上顶——用于复现需求池 FR-0053 的现场形态。
+     */
+    @GetMapping("/health/framework-probe")
+    public Map<String, Object> frameworkProbe() {
+        SqlPrintInterceptor.get().probeOnFrameworkThread();
+        Map<String, Object> result = new LinkedHashMap<String, Object>();
+        result.put("dispatched", "corp-engine-sql-probe");
+        result.put("sql", "SELECT 1 FROM DUAL");
+        result.put("note", "异步：SQL 由框架线程发出，调用栈里没有业务帧");
+        return result;
+    }
+
+    /** 36. 对照组：同一段探活 SQL 在请求线程上跑，栈上保留业务帧。 */
+    @GetMapping("/health/framework-probe-sync")
+    public Map<String, Object> frameworkProbeSync() {
+        SqlPrintInterceptor.get().probeOnCallerThread();
+        Map<String, Object> result = new LinkedHashMap<String, Object>();
+        result.put("thread", Thread.currentThread().getName());
+        result.put("sql", "SELECT 1 FROM DUAL");
+        result.put("note", "同步：请求线程执行，栈上保留业务帧");
+        return result;
     }
 
     private List<String> split(String csv) {

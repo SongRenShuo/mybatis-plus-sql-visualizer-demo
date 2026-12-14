@@ -56,6 +56,16 @@ public class EngineConfiguration {
         return JdkProxyFactory.proxy(new DataAccessFacadeImpl(localDbService));
     }
 
+    /**
+     * 框架自带的 SQL 探活拦截器（H 组语料）：SQL 由框架自己发起，栈上没有业务帧。
+     *
+     * <p>与 A~E 组的自变量差异见 {@link com.corp.engine.SqlPrintInterceptor} 的类注释。
+     */
+    @Bean
+    public com.corp.engine.SqlPrintInterceptor sqlPrintInterceptor(NamedParameterJdbcTemplate template) {
+        return new com.corp.engine.SqlPrintInterceptor(template.getJdbcTemplate());
+    }
+
     /** 装配完成后把引擎交给静态门面。 */
     @Bean
     public EngineHolder engineHolder(LocalDbService localDbService, MetaDataService metaDataService,

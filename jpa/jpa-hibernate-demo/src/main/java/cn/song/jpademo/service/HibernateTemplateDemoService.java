@@ -129,4 +129,17 @@ public interface HibernateTemplateDemoService {
      * 普通属性（warehouseId）混合，验证嵌入段映射修复不影响既有普通属性映射。
      */
     List<WmsDockBooking> findByEmbeddedCreatedTimeAndWarehouse(String warehouseId, LocalDateTime minTime);
+
+    /**
+     * 形态 20（T-JpaCommaFromJoin 复现）：逗号式内连接（隐式 JOIN）——两个实体都写在 FROM 列表里。
+     *
+     * `from WmsDockBooking booking, WmsAsn asn where booking.warehouseId = ...
+     * and asn.warehouseId = ... and asn.asnCode = ...`
+     *
+     * 复现用户报障：FROM 逗号列表里的**第二个实体/别名**（`WmsAsn asn`）在预览转换中被漏掉——
+     * 别名 `asn` 未并入别名作用域 → 表名 `WmsAsn` 未替换为 `wms_asn`，`asn.*` 属性
+     * （warehouseId / asnCode）也未映射为列名（warehouse_id / asn_code），与首表 `booking.*`
+     * 映射正确形成鲜明对照。修复后本用例应产出两张表名与全部列名均正确的 SQL。
+     */
+    List<WmsDockBooking> findByCommaInnerJoin(String warehouseId, String asnCode);
 }

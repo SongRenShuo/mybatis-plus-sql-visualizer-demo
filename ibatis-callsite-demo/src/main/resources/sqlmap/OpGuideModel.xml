@@ -23,4 +23,13 @@
   <select id="qOpGuideModelByName" parameterClass="Map" resultClass="java.util.HashMap">
     SELECT MODEL_NAME, MODEL_DESC, MODEL_CODE FROM bs_OpGuideModel_bict WHERE MODEL_NAME=#MODEL_NAME#
   </select>
+
+  <!-- 多候选验收语料（FR-0061 / T3）：与 qOpGuideModelByName 配成「一个方法体内两条语句」。
+       第二条语句的 id 不同，让 IbatisCallSiteTargets.scanStatements 收满 2 条 →
+       调用处 gutter 点击弹 SqlSelectionDialog，而不是单候选直预览。
+       插件的 showSelection 在弹框前/选中回调后各做一次 isValid 复核——本条语料供真机确认
+       「正常路径（锚点有效）弹框并预览逐字正确、不被有效性门误伤」。 -->
+  <select id="qOpGuideModelByStatus" parameterClass="Map" resultClass="java.util.HashMap">
+    SELECT MODEL_NAME, MODEL_DESC, MODEL_CODE FROM bs_OpGuideModel_bict WHERE MODEL_STATUS=#MODEL_STATUS#
+  </select>
 </sqlMap>

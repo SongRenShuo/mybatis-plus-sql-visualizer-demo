@@ -31,4 +31,19 @@ public class R2954Entity extends LocalEntity {
         LocalDao baseDao = (LocalDao) this.baseDao;
         return baseDao.queryForObject("cQOpGuideModelByName@basemng.qOpGuideModelByName", in);
     }
+
+    /**
+     * 多候选验收语料（FR-0061 / T3）：一个方法体内两条**不同 id** 的 iBatis 语句调用，
+     * 让插件「调用处预览」在 scanStatements 收到 2 条 → 点击 gutter 弹 SqlSelectionDialog
+     * （而非单候选直预览）。调用方入口见 {@code R2954AoImp#sOpGuideQryMulti(Map)}。
+     *
+     * 两条语句 id 与 OpGuideModel.xml 里 qOpGuideModelByName / qOpGuideModelByStatus 逐字符对应。
+     */
+    public Map<String, Object> qryOpGuideModels(Map<String, Object> in) {
+        LocalDao baseDao = (LocalDao) this.baseDao;
+        Map<String, Object> byName = baseDao.queryForObject("cQOpGuideModelByName@basemng.qOpGuideModelByName", in);
+        Map<String, Object> byStatus = baseDao.queryForObject("cQOpGuideModelByName@basemng.qOpGuideModelByStatus", in);
+        byName.putAll(byStatus);
+        return byName;
+    }
 }

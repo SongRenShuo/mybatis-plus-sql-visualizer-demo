@@ -35,9 +35,9 @@ R2954AoImp#sOpGuideQry(Map)
 |---|---|
 | `src/main/java/com/demo/callsite/BusiEntity.java` | 空业务基类（对应现场「110 inheritors」的基类）；零注解、零字段 |
 | `src/main/java/com/demo/callsite/LocalEntity.java` | `extends BusiEntity`；字段 `loginNo`/`opTime`/`opCode`/`loginAccept`/`updateType` + `protected Object baseDao`；内含最小 `LocalDao` 接口（仅为让 `queryForObject(...)` 能过 javac） |
-| `src/main/java/com/demo/callsite/R2954Entity.java` | `extends LocalEntity`；**定义处**：`qryOpGuideModelByName(Map)` 体内 `baseDao.queryForObject("cQOpGuideModelByName@basemng.qOpGuideModelByName", in)` |
-| `src/main/java/com/demo/callsite/R2954AoImp.java` | 调用方；**验收锚点**在 `sOpGuideQry(Map)` 里的 `Map<String, Object> uOutQModel = r2954Entity.qryOpGuideModelByName(uInQModel);` |
-| `src/main/resources/sqlmap/OpGuideModel.xml` | 语句端：`<sqlMap namespace="cQOpGuideModelByName@basemng">` + `<select id="qOpGuideModelByName">` |
+| `src/main/java/com/demo/callsite/R2954Entity.java` | `extends LocalEntity`；**定义处**：`qryOpGuideModelByName(Map)` 体内 `baseDao.queryForObject("cQOpGuideModelByName@basemng.qOpGuideModelByName", in)`；另有 `qryOpGuideModels(Map)` 体内两条不同 id 调用（**多候选语料**，见第 5 步） |
+| `src/main/java/com/demo/callsite/R2954AoImp.java` | 调用方；**单候选锚点**在 `sOpGuideQry(Map)` 第 36 行 `r2954Entity.qryOpGuideModelByName(uInQModel)`；**多候选锚点**在 `sOpGuideQryMulti(Map)` 里 `r2954Entity.qryOpGuideModels(uInQModel)` |
+| `src/main/resources/sqlmap/OpGuideModel.xml` | 语句端：`<sqlMap namespace="cQOpGuideModelByName@basemng">` + `<select id="qOpGuideModelByName">` + `<select id="qOpGuideModelByStatus">`（后者为多候选第二条） |
 | `src/main/resources/sqlmap-config.xml` | iBatis 2 风格配置入口（`useStatementNamespaces="true"` + 一行 `<sqlMap resource>`）；纯语料，不会被解析 |
 | `src/main/java/com/demo/callsite/BigCaller.java` | **性能复测语料**：单方法 800 个 `r2954Entity.qryOpGuideModelByName(in)` 调用点，专门用来读插件的 `[gutter-perf]` 行（见文末「性能复测」） |
 
@@ -95,10 +95,24 @@ Java 侧字面量与 XML 的 `namespace` / `id` **逐字符一致**（含 `@base
 
 有任何一项不符，就是缺陷：把「第 1/3/4 步实际看到什么」连同 IDEA 版本、插件版本一起记下来。
 
+### 第 5 步：多候选选择列表（FR-0061 / T3 补测，2026-12-15 新增）
+
+开辟**独立锚点**，不与上面单候选步骤互相干扰（开关保持"在调用处也显示预览图标"勾选）：
+
+| 项 | 预期 |
+|---|---|
+| 位置 | `R2954AoImp.java` 的 `sOpGuideQryMulti(Map)` 里 `uOutQModel = r2954Entity.qryOpGuideModels(uInQModel);` 那一行，行首 gutter |
+| hover tooltip | `SQL Visualizer：该调用处可达 2 条语句，点击选择`（`gutter.callSitePreview.tooltip.multi`，**条数=2**） |
+| 点击后弹框 | "选择要预览的 SQL"对话框，列出 2 条：`qOpGuideModelByName` 与 `qOpGuideModelByStatus`（详情行是各自 `<select>` 首行片段） |
+| 选中 `qOpGuideModelByName` 确定 | SQL：`SELECT MODEL_NAME, MODEL_DESC, MODEL_CODE FROM bs_OpGuideModel_bict WHERE MODEL_NAME = ?` |
+| 选中 `qOpGuideModelByStatus` 确定 | SQL：`SELECT MODEL_NAME, MODEL_DESC, MODEL_CODE FROM bs_OpGuideModel_bict WHERE MODEL_STATUS = ?` |
+
+这条路径专门覆盖插件 `IbatisCallSitePreviewLineMarkerProvider.showSelection` 的**弹框前锚点 `isValid` 复核 + 选中回调二次复核**（FR-0061 / T3）：正常情况下两条锚点都有效，弹框与预览必须逐字正确、不被有效性门误伤。语料出处：`R2954Entity#qryOpGuideModels` 方法体内两条不同 id 的 `queryForObject`，对应 `OpGuideModel.xml` 里的两条 `<select>`。
+
 ### 附：已知的非目标（不要误判为缺陷）
 
 - 本模块**不测**多层反查：`b() → c() → baseDao` 里 `b()` 的调用行**不出**图标（插件只反查一层，刻意设计）。
-- 本模块**不测**「一个方法体内多条语句」（那种情况点击后弹选择列表）；这里一条方法一条语句。
+- ~~本模块不测「一个方法体内多条语句」~~ → **已补测**：见第 5 步（`sOpGuideQryMulti` 双候选锚点）。原单候选锚点（`sOpGuideQry`）仍保持一条方法一条语句。
 - 本模块**不测**裸调用（`qryXxx(...)` 不带 `object.` 前缀）：插件只认带限定符的跨对象调用。
 
 ## 自检（机器可跑）

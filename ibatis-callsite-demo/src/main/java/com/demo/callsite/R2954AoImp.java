@@ -36,4 +36,16 @@ public class R2954AoImp {
         uOutQModel = r2954Entity.qryOpGuideModelByName(uInQModel);
         return uOutQModel;
     }
+
+    /**
+     * 多候选验收锚点（FR-0061 / T3）：这一行调用 {@code qryOpGuideModels}，其方法体内有两条
+     * 不同 id 的 iBatis 语句 → 本行左侧 gutter 图标点击后应弹「选择要预览的 SQL」对话框，
+     * 列出 qOpGuideModelByName / qOpGuideModelByStatus 两条，选中任一预览逐字正确。
+     * 与上面的单候选锚点 {@link #sOpGuideQry(Map)} 并列，互不干扰。
+     */
+    public Map<String, Object> sOpGuideQryMulti(Map<String, Object> uInQModel) {
+        Map<String, Object> uOutQModel = new HashMap<String, Object>();
+        uOutQModel = r2954Entity.qryOpGuideModels(uInQModel);
+        return uOutQModel;
+    }
 }

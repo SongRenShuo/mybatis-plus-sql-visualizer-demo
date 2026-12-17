@@ -32,7 +32,7 @@ from pathlib import Path
 
 DEMO_ROOT = Path(__file__).resolve().parent.parent
 PROJECT_NAME = "cust-big-demo"
-PROJECT_DIR = DEMO_ROOT / PROJECT_NAME
+PROJECT_DIR = DEMO_ROOT / "repro" / PROJECT_NAME
 LEGACY_DIR = DEMO_ROOT / "cust-metadata-big"
 
 MODULES = {

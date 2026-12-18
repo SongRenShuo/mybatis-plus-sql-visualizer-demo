@@ -2,6 +2,7 @@ package cn.song.jpademo.service.impl;
 
 import cn.song.jpademo.dao.CommonDao;
 import cn.song.jpademo.dao.impl.CommonDaoHibernateImpl;
+import cn.song.jpademo.entity.WmsAsn;
 import cn.song.jpademo.entity.WmsDockBooking;
 import cn.song.jpademo.service.HibernateTemplateDemoService;
 import org.springframework.orm.hibernate5.HibernateTemplate;
@@ -310,5 +311,21 @@ public class HibernateTemplateDemoServiceImpl implements HibernateTemplateDemoSe
                 .setParameter(1, minTime)
                 .setParameter(2, warehouseId)
                 .getResultList());
+    }
+
+    // ------------------------------------------------------------------
+    // 形态 20：逗号式内连接（隐式 JOIN）——FROM 列表两个实体（T-JpaCommaFromJoin 复现）
+    //  - 首表 booking 与副表 asn 全部写在 FROM 逗号列表里（非显式 JOIN）
+    //  - 复现：副表实体名 WmsAsn 未映射表名、asn.* 属性未映射列名
+    // ------------------------------------------------------------------
+
+    @Override
+    public List<WmsDockBooking> findByCommaInnerJoin(String warehouseId, String asnCode) {
+        String hql = "from WmsDockBooking booking, WmsAsn asn "
+                + "where booking.warehouseId = :warehouseId "
+                + "and asn.warehouseId = :warehouseId "
+                + "and asn.asnCode = :asnCode";
+        return commonDao.findByQuery(hql,
+                "warehouseId", warehouseId, "asnCode", asnCode);
     }
 }

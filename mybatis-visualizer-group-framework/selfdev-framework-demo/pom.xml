@@ -59,9 +59,9 @@
 
         <!--
           FR-0053 F1 语料：框架拦截器只以依赖 JAR 形态存在（selfdev-jar-framework-lib 是独立
-          构建的 POM，不在 demo 根聚合 modules 里，IDE 工程没有它的源码）。
+          构建的 POM，虽在 mybatis-visualizer-group-framework/ 下但不列进根/族聚合 modules，IDE 工程没有它的源码）。
           本地仓库需先执行一次：
-            mvnd -f selfdev-jar-framework-lib/pom.xml install -DskipTests
+            mvnd -f mybatis-visualizer-group-framework/selfdev-jar-framework-lib/pom.xml install -DskipTests
           端点在 SelfDevFrameworkController 的 H2 组（/selfdev/health/jar-framework-probe*）。
         -->
         <dependency>

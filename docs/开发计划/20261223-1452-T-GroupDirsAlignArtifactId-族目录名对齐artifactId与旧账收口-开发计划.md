@@ -74,4 +74,5 @@
 - M3：现行文档路径同步（README 25 行、`docs/索引/模块登记表.md` 31 行、`docs/索引/场景清单.md` 2 行、复现用例 12 行、selectkey README 5 行）；历史开发计划 18 行按 §五 保留原文。现行文档本地链接 60 检查 / 0 断链；README 19,989 字节 ≤ 20,000。Java / XML 语料内容零改动。
 - M4：本地 `.idea/` 34 处路径同步；回填实施记录；本地提交 `b4b5de63`。
 - 合流 / 推送 / 清理（2026-12-23 14:59，用户明确点头）：`origin/master` 与 `github/master` 均停在基线 `da594ae0`，`b4b5de63` 干净快进合流；双端 `git push origin/github master` 均 `da594ae0..b4b5de63`；三端 HEAD 一致 `b4b5de63`。IDEA 关闭后删除残留空壳 `orm/mybatis-plus-demo/`（含未跟踪 `.openidea` 2 文件）与 `orm/`，旧族目录根层 0 残留。未打 tag。
-- 遗留收口（2026-12-23 15:02，用户「遗留的也改掉」）：`docs/索引/模块登记表.md` §一 `artifactId` 列 30 行订正为各模块 pom 的项目级 artifactId（不含 `<parent>`，30/30 与 pom 一致）；同步订正表头 Tier A/B 口径与 §三登记说明（含指向本计划的链接）。无剩余遗留。
+- 遗留收口（2026-12-23 15:02，用户「遗留的也改掉」）：`docs/索引/模块登记表.md` §一 `artifactId` 列 30 行订正为各模块 pom 的项目级 artifactId（不含 `<parent>`，30/30 与 pom 一致）；同步订正表头 Tier A/B 口径与 §三登记说明（含指向本计划的链接）。
+- 归位收口（2026-12-23 15:08，用户「做」）：`selfdev-jar-framework-lib`（12-14 `5f6501a5` 后补、未赶上 12-11 分层）物理移入 `mybatis-visualizer-group-framework/`，**依旧不列进根/族聚合 `<modules>`**，FR-0053 F1「JAR 态无源码」前提不变；同步订正自身 pom 与 `selfdev-framework-demo/pom.xml` 两处注释及 `mvnd -f` 命令路径。无剩余遗留。

@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <!--
-      刻意【不】列进根聚合 POM 的 <modules>：这是一份独立构建的依赖 JAR，
+      刻意【不】列进根/族聚合 POM 的 <modules>（虽物理归入 mybatis-visualizer-group-framework/）：这是一份独立构建的依赖 JAR，
       只在本地仓库/依赖里出现，IDE 打开聚合工程时拿不到它的源码——
       用来复现「框架代码在 JAR 里（无源码）」这一形态（FR-0053 的 F1 分叉前提）。
     -->

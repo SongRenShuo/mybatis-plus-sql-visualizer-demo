@@ -64,7 +64,7 @@
 - **生成器绝不能跑**：`tools/gen_big_module.py` 无 `--help` 分支，误跑会重写语料；本轮不触碰。
 - **历史计划不回改**：`docs/开发计划/` 旧路径是基线事实（沿用分层计划 §五）。
 - **IDEA 本地配置**：`.idea/` 未纳入版本库，重导入 Maven 也会自动刷新；仍手动同步以免当前会话运行配置失效。
-- **硬红线**：merge / push / tag 前本人确认；本轮只做本地提交。
+- **硬红线**：merge / push / tag 前本人确认；本轮合流与 push 已获明确点头，未打 tag。
 
 ## 七、实施记录
 
@@ -72,5 +72,6 @@
 - M1：5 个族目录 `git mv` 对齐 artifactId；`orm` 目录因 IDEA Maven server 占用句柄，改为逐子模块 `git mv` + 清理未跟踪 `.openidea` / 空 `target`，git 识别结果等价。根层 `native-mybatis-demo/` 的 6 个 selectkey 文件归位到 `mybatis-visualizer-group-legacy/native-mybatis-demo/src/main/resources/mapper/selectkey/`，根层目录删除。
 - M2：根 pom `<module>` 5 行同步；5 个族 pom `<description>` 删「，模块目录仍在仓库根层」。`mvnd -f pom.xml validate` 31 reactor 工程 BUILD SUCCESS（0.996s）；5 个族 pom 独立 `validate` 均 exit 0。
 - M3：现行文档路径同步（README 25 行、`docs/索引/模块登记表.md` 31 行、`docs/索引/场景清单.md` 2 行、复现用例 12 行、selectkey README 5 行）；历史开发计划 18 行按 §五 保留原文。现行文档本地链接 60 检查 / 0 断链；README 19,989 字节 ≤ 20,000。Java / XML 语料内容零改动。
-- M4：本地 `.idea/` 34 处路径同步；回填实施记录；本地提交，未 merge / 未 push / 未打 tag。
-- 遗留：① 本地空目录 `orm/mybatis-plus-demo/` 仍被 IDEA Maven server 持有句柄，git 不跟踪空目录，关闭 IDEA 或 Reload Maven 后可手动删除；② `docs/索引/模块登记表.md` §一 `artifactId` 列仍沿用旧「族/模块」登记口径（本轮未改，属历史登记问题）。
+- M4：本地 `.idea/` 34 处路径同步；回填实施记录；本地提交 `b4b5de63`。
+- 合流 / 推送 / 清理（2026-12-23 14:59，用户明确点头）：`origin/master` 与 `github/master` 均停在基线 `da594ae0`，`b4b5de63` 干净快进合流；双端 `git push origin/github master` 均 `da594ae0..b4b5de63`；三端 HEAD 一致 `b4b5de63`。IDEA 关闭后删除残留空壳 `orm/mybatis-plus-demo/`（含未跟踪 `.openidea` 2 文件）与 `orm/`，旧族目录根层 0 残留。未打 tag。
+- 遗留：`docs/索引/模块登记表.md` §一 `artifactId` 列仍沿用旧「族/模块」登记口径（本轮未改，属历史登记问题）。

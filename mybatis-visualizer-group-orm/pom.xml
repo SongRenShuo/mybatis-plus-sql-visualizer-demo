@@ -10,7 +10,7 @@
     <version>1.0.0</version>
     <packaging>pom</packaging>
     <name>group-orm</name>
-    <description>ORM 族语料分片；纯聚合，模块目录仍在仓库根层</description>
+    <description>ORM 族语料分片；纯聚合</description>
 
     <modules>
         <module>mybatis-plus-demo</module>

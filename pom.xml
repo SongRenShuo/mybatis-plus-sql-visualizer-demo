@@ -20,14 +20,15 @@
 
     <modules>
         <!--
-          2026-12-11 物理分层：25 个语料模块按族归入 5 个聚合目录。
+          2026-12-11 物理分层：25 个语料模块按族归入 5 个聚合目录；
+          2026-12-23 族目录名与各自 Maven artifactId 对齐。
           各目录自带 pom 聚合本族模块；此处只列族目录，不向子工程传递依赖/属性。
           顺序即构建顺序：orm -> jpa -> legacy -> runtime -> framework。
         -->
-        <module>orm</module>
-        <module>jpa</module>
-        <module>legacy</module>
-        <module>runtime</module>
-        <module>framework</module>
+        <module>mybatis-visualizer-group-orm</module>
+        <module>mybatis-visualizer-group-jpa</module>
+        <module>mybatis-visualizer-group-legacy</module>
+        <module>mybatis-visualizer-group-runtime</module>
+        <module>mybatis-visualizer-group-framework</module>
     </modules>
 </project>

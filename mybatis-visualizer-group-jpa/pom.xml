@@ -10,7 +10,7 @@
     <version>1.0.0</version>
     <packaging>pom</packaging>
     <name>group-jpa</name>
-    <description>JPA 族语料分片；纯聚合，模块目录仍在仓库根层</description>
+    <description>JPA 族语料分片；纯聚合</description>
 
     <modules>
         <module>jpa-hibernate-demo</module>

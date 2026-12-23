@@ -20,7 +20,7 @@
 
 ### 1. `C-directSelectKeyInsert.xml` —— insert 直接子级、`order="BEFORE"`
 
-- 打开：`native-mybatis-demo/src/main/resources/mapper/selectkey/C-directSelectKeyInsert.xml`；点**第 4 行** `<insert id="insertWithDirectSelectKey">`。
+- 打开：`mybatis-visualizer-group-legacy/native-mybatis-demo/src/main/resources/mapper/selectkey/C-directSelectKeyInsert.xml`；点**第 4 行** `<insert id="insertWithDirectSelectKey">`。
 - 预期主 SQL：`insert into mem_member_account (ID, TENANT_ID) values (?, ?)`
 - 预期参数：`id`、`tenantId`（`SELECT NEXT_ID FROM DUAL` 不进主 SQL）。
 - ℹ 横幅（zh，逐字）：`已跳过 <insertWithDirectSelectKey!selectKey> 子语句（order=BEFORE，在主语句之前执行）；其 SQL 见源文件，本预览只渲染主语句。`
@@ -29,7 +29,7 @@
 
 ### 2. `D-includeInSelectKey.xml` —— `<selectKey>` 体内再 `<include>`
 
-- 打开：`native-mybatis-demo/src/main/resources/mapper/selectkey/D-includeInSelectKey.xml`；点**第 5 行** `<insert id="insertWithIncludeInSelectKey">`。
+- 打开：`mybatis-visualizer-group-legacy/native-mybatis-demo/src/main/resources/mapper/selectkey/D-includeInSelectKey.xml`；点**第 5 行** `<insert id="insertWithIncludeInSelectKey">`。
 - 预期主 SQL：`insert into mem_member_account (ID, TENANT_ID) values (?, ?)`（与 §I1 逐字相同；片段 `<sql id="nextIdSql">` 只在 selectKey 体内展开，不污染主语句）。
 - 预期参数：`id`、`tenantId`；主 SQL 中不得残留 `NEXT_ID`。
 - ℹ 横幅（zh，逐字）：`已跳过 <insertWithIncludeInSelectKey!selectKey> 子语句（order=BEFORE，在主语句之前执行）；其 SQL 见源文件，本预览只渲染主语句。`
@@ -38,7 +38,7 @@
 
 ### 3. `E3-updateWithSelectKey.xml` —— update 直接子级、`order="AFTER"`
 
-- 打开：`native-mybatis-demo/src/main/resources/mapper/selectkey/E3-updateWithSelectKey.xml`；点**第 4 行** `<update id="updateWithSelectKey">`。
+- 打开：`mybatis-visualizer-group-legacy/native-mybatis-demo/src/main/resources/mapper/selectkey/E3-updateWithSelectKey.xml`；点**第 4 行** `<update id="updateWithSelectKey">`。
 - 预期主 SQL：`update mem_member_account set STATUS = ? where ID = ?`
 - 预期参数：`status`、`id`。
 - ℹ 横幅（zh，逐字）：`已跳过 <updateWithSelectKey!selectKey> 子语句（order=AFTER，在主语句之后执行）；其 SQL 见源文件，本预览只渲染主语句。`
@@ -47,7 +47,7 @@
 
 ### 4. `F-selectKeyNoOrderInsert.xml` —— 不写 `order`，按 AFTER
 
-- 打开：`native-mybatis-demo/src/main/resources/mapper/selectkey/F-selectKeyNoOrderInsert.xml`；点**第 4 行** `<insert id="insertWithDefaultOrderSelectKey">`。
+- 打开：`mybatis-visualizer-group-legacy/native-mybatis-demo/src/main/resources/mapper/selectkey/F-selectKeyNoOrderInsert.xml`；点**第 4 行** `<insert id="insertWithDefaultOrderSelectKey">`。
 - 预期主 SQL：`insert into mem_member_account (ID) values (?)`
 - 预期参数：`id`。
 - ℹ 横幅（zh，逐字）：`已跳过 <insertWithDefaultOrderSelectKey!selectKey> 子语句（order 未写（按 AFTER），在主语句之后执行）；其 SQL 见源文件，本预览只渲染主语句。`
@@ -58,7 +58,7 @@
 
 一个文件两条语句，分别点各自行：
 
-- 打开：`native-mybatis-demo/src/main/resources/mapper/selectkey/H-databaseIdSelectKey.xml`；点**第 4 行** `<insert id="insertVariant" databaseId="mysql">`。
+- 打开：`mybatis-visualizer-group-legacy/native-mybatis-demo/src/main/resources/mapper/selectkey/H-databaseIdSelectKey.xml`；点**第 4 行** `<insert id="insertVariant" databaseId="mysql">`。
   - 预期主 SQL：`insert into mem_member_account (ID) values (?)`；参数：`id`。
   - 该 selectKey 的 `databaseId="mysql"` 与语句一致 ⇒ 被收集。
   - ℹ 横幅（zh，逐字）：`已跳过 <insertVariant!selectKey> 子语句（order=BEFORE，在主语句之前执行）；其 SQL 见源文件，本预览只渲染主语句。`

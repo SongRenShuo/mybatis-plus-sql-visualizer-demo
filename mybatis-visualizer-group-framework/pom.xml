@@ -10,7 +10,7 @@
     <version>1.0.0</version>
     <packaging>pom</packaging>
     <name>group-framework</name>
-    <description>自研框架语料分片；纯聚合，模块目录仍在仓库根层</description>
+    <description>自研框架语料分片；纯聚合</description>
 
     <modules>
         <module>selfdev-shared-lib</module>
